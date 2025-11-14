@@ -1,0 +1,20 @@
+{
+    "mcpServers": {
+        "laravel-boost": {
+            "command": "/Users/andyparinas/Library/Application Support/Herd/bin/php84",
+            "args": [
+                "/Users/andyparinas/Codes/Projects/Laravel/shuffle-smash-laravel2/artisan",
+                "boost:mcp"
+            ]
+        },
+        "herd": {
+            "command": "/Users/andyparinas/Library/Application Support/Herd/bin/php84",
+            "args": [
+                "/Applications/Herd.app/Contents/Resources/herd-mcp.phar"
+            ],
+            "env": {
+                "SITE_PATH": "/Users/andyparinas/Codes/Projects/Laravel/shuffle-smash-laravel2"
+            }
+        }
+    }
+}
