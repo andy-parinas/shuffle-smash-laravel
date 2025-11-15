@@ -24,6 +24,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 Route::prefix('api')->middleware(['auth'])->name('api.')->group(function(){
     Route::get('club/{clubUuid}/locations', [LocationController::class, 'index'])->name('club.locations.index');
+    Route::post('club/{clubUuid}/locations', [LocationController::class, 'store'])->name('club.locations.store');
 });
 
 require __DIR__.'/settings.php';

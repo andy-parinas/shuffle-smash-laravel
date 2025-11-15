@@ -20,9 +20,10 @@ import { useMemo, useState } from 'react';
 
 interface Props {
     locations: Location[];
+    openDialog: () => void;
 }
 
-export default function LocationSelect({ locations }: Props) {
+export default function LocationSelect({ locations, openDialog }: Props) {
     const [open, setOpen] = useState(false);
     const [value, setValue] = useState(0);
     const selectedLocation = useMemo(() => {
@@ -57,7 +58,11 @@ export default function LocationSelect({ locations }: Props) {
                         <CommandList>
                             <CommandEmpty>
                                 <div className="mb-1">No location found.</div>
-                                <Button variant="outline" size="sm">
+                                <Button
+                                    variant="outline"
+                                    size="sm"
+                                    onClick={openDialog}
+                                >
                                     Create Location
                                 </Button>
                             </CommandEmpty>

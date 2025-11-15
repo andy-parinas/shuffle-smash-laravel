@@ -9,10 +9,11 @@ import AppLayout from '@/layouts/app-layout';
 import admin from '@/routes/admin';
 import api from '@/routes/api';
 import { BreadcrumbItem, Club, Location } from '@/types';
-import { Form, Head } from '@inertiajs/react';
+import { Head, useForm } from '@inertiajs/react';
 import axios from 'axios';
-import { useCallback, useState } from 'react';
+import { FormEvent, useCallback, useState } from 'react';
 import ClubSelect from './forms/club-select';
+import { LocationCreateDialog } from './forms/location-create-dialog';
 import LocationSelect from './forms/location-select';
 
 const breadcrumbs: BreadcrumbItem[] = [
@@ -38,27 +39,44 @@ export default function GameCreate({ clubs }: Props) {
     const [locations, setLocations] = useState<Location[]>([]);
     const [fetchingClub, setFetchingClub] = useState(false);
 
-    const handleClubSelect = useCallback(async (clubUuid: string) => {
-        try {
-            setFetchingClub(true);
-            const { data } = await axios.get<Response>(
-                api.club.locations.index({ clubUuid }).url,
-            );
+    const [openLocationCreate, setOpenLocationCreate] = useState(false);
 
-            setLocations(data.results);
-        } catch (error: unknown) {
-            console.error(error);
-        } finally {
-            console.log('completed');
-            setFetchingClub(false);
-        }
-    }, []);
+    const { data: formData, setData } = useForm({
+        clubUuid: '',
+        email: '',
+        password: '',
+        remember: false,
+    });
+
+    const handleClubSelect = useCallback(
+        async (clubUuid: string) => {
+            try {
+                setFetchingClub(true);
+                const { data } = await axios.get<Response>(
+                    api.club.locations.index({ clubUuid }).url,
+                );
+
+                setLocations(data.results);
+                setData('clubUuid', clubUuid);
+            } catch (error: unknown) {
+                console.error(error);
+            } finally {
+                console.log('completed');
+                setFetchingClub(false);
+            }
+        },
+        [setData],
+    );
+
+    const handleFormSubmit = (e: FormEvent) => {
+        e.preventDefault();
+    };
 
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
             <Head title="Dashboard" />
             <div className="mx-auto flex h-full w-3/4 flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
-                <Form action={admin.games.store()} method="post">
+                <form onSubmit={handleFormSubmit}>
                     <FieldSet>
                         <FieldLegend>New Game</FieldLegend>
                         <FieldDescription>
@@ -75,11 +93,21 @@ export default function GameCreate({ clubs }: Props) {
                         )}
                         {locations.length > 0 && !fetchingClub && (
                             <FieldGroup>
-                                <LocationSelect locations={locations} />
+                                <LocationSelect
+                                    locations={locations}
+                                    openDialog={() =>
+                                        setOpenLocationCreate(true)
+                                    }
+                                />
                             </FieldGroup>
                         )}
                     </FieldSet>
-                </Form>
+                </form>
+                <LocationCreateDialog
+                    open={openLocationCreate}
+                    setOpen={setOpenLocationCreate}
+                    clubUuid={formData.clubUuid}
+                />
             </div>
         </AppLayout>
     );
