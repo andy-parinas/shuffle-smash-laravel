@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\GameController;
+use App\Http\Controllers\Api\LocationController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use Laravel\Fortify\Features;
@@ -19,6 +20,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('admin/games', [GameController::class, 'index'])->name('admin.games.index');
     Route::post('admin/games', [GameController::class, 'store'])->name('admin.games.store');
     Route::get('admin/games/create', [GameController::class, 'create'])->name('admin.games.create');
+});
+
+Route::prefix('api')->middleware(['auth'])->name('api.')->group(function(){
+    Route::get('club/{clubUuid}/locations', [LocationController::class, 'index'])->name('club.locations.index');
 });
 
 require __DIR__.'/settings.php';

@@ -16,15 +16,22 @@ import {
 import { cn } from '@/lib/utils';
 import { Club } from '@/types';
 import { Check, ChevronsUpDown } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 interface Props {
     clubs: Club[];
+    onClubSelect?: (uuid: string) => void;
 }
 
-export default function ClubSelect({ clubs }: Props) {
+export default function ClubSelect({ clubs, onClubSelect }: Props) {
     const [open, setOpen] = useState(false);
     const [value, setValue] = useState('');
+
+    useEffect(() => {
+        if (value && onClubSelect) {
+            onClubSelect(value);
+        }
+    }, [value, onClubSelect]);
 
     return (
         <Field>
@@ -60,9 +67,7 @@ export default function ClubSelect({ clubs }: Props) {
                                             key={club.id}
                                             value={club.name}
                                             onSelect={() => {
-                                                setValue(
-                                                    isSelected ? '' : club.uuid,
-                                                );
+                                                setValue(club.uuid);
                                                 setOpen(false);
                                             }}
                                         >

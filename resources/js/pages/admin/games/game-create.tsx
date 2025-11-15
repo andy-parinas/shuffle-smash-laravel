@@ -17,6 +17,7 @@ import AppLayout from '@/layouts/app-layout';
 import admin from '@/routes/admin';
 import { BreadcrumbItem, Club } from '@/types';
 import { Form, Head } from '@inertiajs/react';
+import { useCallback, useState } from 'react';
 import ClubSelect from './forms/club-select';
 
 const breadcrumbs: BreadcrumbItem[] = [
@@ -35,7 +36,11 @@ interface Props {
 }
 
 export default function GameCreate({ clubs }: Props) {
-    console.log(clubs);
+    const [locations, setLocations] = useState([]);
+
+    const handleClubSelect = useCallback((clubUuid: string) => {
+        console.log('Selected club UUID:', clubUuid);
+    }, []);
 
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
@@ -49,7 +54,10 @@ export default function GameCreate({ clubs }: Props) {
                                 Create a new Game for your club
                             </FieldDescription>
                             <FieldGroup>
-                                <ClubSelect clubs={clubs} />
+                                <ClubSelect
+                                    clubs={clubs}
+                                    onClubSelect={handleClubSelect}
+                                />
                                 <Field>
                                     <FieldLabel htmlFor="checkout-7j9-card-number-uw1">
                                         Select the game location
