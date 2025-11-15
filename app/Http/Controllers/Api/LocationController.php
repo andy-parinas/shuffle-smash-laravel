@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Http\Resources\ClubResource;
+use App\Http\Resources\LocationResource;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -17,9 +17,8 @@ class LocationController extends Controller
 
         $locations = $club->locations;
 
-
         return response()->json([
-            'results' => ClubResource::collection($locations)
+            'results' => LocationResource::collection($locations)
         ], 200);
     }
 }

@@ -16,7 +16,7 @@ import {
 import { cn } from '@/lib/utils';
 import { Location } from '@/types';
 import { Check, ChevronsUpDown } from 'lucide-react';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 
 interface Props {
     locations: Location[];
@@ -25,12 +25,13 @@ interface Props {
 export default function LocationSelect({ locations }: Props) {
     const [open, setOpen] = useState(false);
     const [value, setValue] = useState(0);
-    const [selected, setSelected] = useState<Location | null>(null);
+    const selectedLocation = useMemo(() => {
+        if (!value) {
+            return null;
+        }
 
-    // useEffect(() => {
-    //     const location = locations.find(loc => loc.id === value)
-    //     setSelected(location || null)
-    // }, [value, locations])
+        return locations.find((loc) => loc.id === value) ?? null;
+    }, [value, locations]);
 
     return (
         <Field>
@@ -43,11 +44,7 @@ export default function LocationSelect({ locations }: Props) {
                         aria-expanded={open}
                         className="w-full justify-between"
                     >
-                        {value
-                            ? locations.find(
-                                  (location) => location.id === value,
-                              )?.name
-                            : 'Select location...'}
+                        {selectedLocation?.name ?? 'Select location...'}
                         <ChevronsUpDown className="opacity-50" />
                     </Button>
                 </PopoverTrigger>
@@ -58,7 +55,12 @@ export default function LocationSelect({ locations }: Props) {
                             className="h-9"
                         />
                         <CommandList>
-                            <CommandEmpty>No location found.</CommandEmpty>
+                            <CommandEmpty>
+                                <div className="mb-1">No location found.</div>
+                                <Button variant="outline" size="sm">
+                                    Create Location
+                                </Button>
+                            </CommandEmpty>
                             <CommandGroup>
                                 {locations.map((location) => {
                                     const isSelected = value === location.id;
@@ -89,7 +91,10 @@ export default function LocationSelect({ locations }: Props) {
                     </Command>
                 </PopoverContent>
             </Popover>
-            <FieldDescription></FieldDescription>
+            <FieldDescription>
+                {selectedLocation &&
+                    `${selectedLocation.street}, ${selectedLocation.suburb}`}
+            </FieldDescription>
         </Field>
     );
 }
