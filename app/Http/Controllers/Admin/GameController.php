@@ -19,7 +19,9 @@ class GameController extends Controller
         $user = $request->user();
         if($user === null) abort(403);
 
-        $games = $user->games()->paginate(config()->integer('data.page_size'));
+        $games = $user->games()
+            ->orderBy('schedule', 'desc')
+            ->paginate(config()->integer('data.page_size'));
 
         return Inertia::render('admin/games/game-list', [
             'results' => GameResource::collection($games)
@@ -31,7 +33,7 @@ class GameController extends Controller
      */
     public function create()
     {
-        //
+        return Inertia::render('admin/games/game-create');
     }
 
     /**

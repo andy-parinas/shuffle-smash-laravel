@@ -17,6 +17,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     })->name('admin.dashboard');
 
     Route::get('admin/games', [GameController::class, 'index'])->name('admin.games.index');
+    Route::get('admin/games/create', [GameController::class, 'create'])->name('admin.games.create');
 });
 
 require __DIR__.'/settings.php';

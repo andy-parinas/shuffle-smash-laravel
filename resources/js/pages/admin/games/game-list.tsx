@@ -1,8 +1,9 @@
+import { Button } from '@/components/ui/button';
 import AppLayout from '@/layouts/app-layout';
 import admin from '@/routes/admin';
 import type { PaginatedGames } from '@/types';
 import { BreadcrumbItem } from '@/types';
-import { Head, router } from '@inertiajs/react';
+import { Head, Link, router } from '@inertiajs/react';
 import { columns } from './tables/columns';
 import DataTable from './tables/data-table';
 import Pagination from './tables/pagination';
@@ -36,7 +37,12 @@ export default function GameList({
             <Head title="Dashboard" />
             <div className="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
                 <DataTable columns={columns} data={data} />
-                <Pagination onPageChange={handlePageChange} meta={meta} />
+                <div className="flex items-center justify-between">
+                    <Button asChild variant="outline" size="sm">
+                        <Link href={admin.games.create()}>Create New Game</Link>
+                    </Button>
+                    <Pagination onPageChange={handlePageChange} meta={meta} />
+                </div>
             </div>
         </AppLayout>
     );
