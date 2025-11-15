@@ -68,19 +68,26 @@ export interface PaginationLink {
 }
 
 export interface Paginated<TItem> {
-    current_page: number;
     data: TItem[];
-    first_page_url: string | null;
-    from: number | null;
-    last_page: number;
-    last_page_url: string | null;
-    links: PaginationLink[];
-    next_page_url: string | null;
-    path: string;
-    per_page: number;
-    prev_page_url: string | null;
-    to: number | null;
-    total: number;
+    meta: PageMeta;
 }
 
 export type PaginatedGames = Paginated<Game>;
+
+export interface PageMetaLink {
+    url: string | null;
+    label: string;
+    page: number | null;
+    active: boolean;
+}
+
+export interface PageMeta {
+    current_page: number;
+    from: number | null;
+    last_page: number;
+    links: PageMetaLink[];
+    path: string;
+    per_page: number;
+    to: number | null;
+    total: number;
+}
