@@ -63,6 +63,16 @@ export interface Club {
     slug: string;
 }
 
+export interface Location {
+    id: number;
+    name: string;
+    street: string;
+    suburb: string;
+    state: string | null;
+    postcode: number | null;
+    country: string | null;
+}
+
 export enum GameStatus {
     Scheduled = 0,
     Ongoing = 1,

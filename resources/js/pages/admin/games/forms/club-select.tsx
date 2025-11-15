@@ -35,7 +35,9 @@ export default function ClubSelect({ clubs, onClubSelect }: Props) {
 
     return (
         <Field>
-            <FieldLabel>Select which club you want the game created</FieldLabel>
+            <FieldLabel>
+                Please select which club you want the game created
+            </FieldLabel>
             <Popover open={open} onOpenChange={setOpen}>
                 <PopoverTrigger asChild>
                     <Button
