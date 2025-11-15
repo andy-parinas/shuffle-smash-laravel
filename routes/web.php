@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\Dashboard\GameController;
+use App\Http\Controllers\Admin\GameController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use Laravel\Fortify\Features;
@@ -12,11 +12,11 @@ Route::get('/', function () {
 })->name('home');
 
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::get('dashboard', function () {
+    Route::get('admin/dashboard', function () {
         return Inertia::render('dashboard');
-    })->name('dashboard');
+    })->name('admin.dashboard');
 
-    Route::get('games',[GameController::class, 'index']);
+    Route::get('admin/games', [GameController::class, 'index'])->name('admin.games.index');
 });
 
 require __DIR__.'/settings.php';

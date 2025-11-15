@@ -41,3 +41,39 @@ export interface User {
     updated_at: string;
     [key: string]: unknown; // This allows for additional properties...
 }
+
+export interface Game {
+    id: number;
+    location: string;
+    schedule: string;
+    status: number;
+    available_slots: number;
+    unique_key: string;
+    club_id: number;
+    created_at: string;
+    updated_at: string;
+}
+
+export interface PaginationLink {
+    url: string | null;
+    label: string;
+    active: boolean;
+}
+
+export interface Paginated<TItem> {
+    current_page: number;
+    data: TItem[];
+    first_page_url: string | null;
+    from: number | null;
+    last_page: number;
+    last_page_url: string | null;
+    links: PaginationLink[];
+    next_page_url: string | null;
+    path: string;
+    per_page: number;
+    prev_page_url: string | null;
+    to: number | null;
+    total: number;
+}
+
+export type PaginatedGames = Paginated<Game>;

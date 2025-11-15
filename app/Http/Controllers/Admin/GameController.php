@@ -1,8 +1,9 @@
 <?php
 
-namespace App\Http\Controllers\Dashboard;
+namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\GameResource;
 use App\Models\Game;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -12,9 +13,17 @@ class GameController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-         return Inertia::render('admin/games/game-list');
+
+        $user = $request->user();
+        if($user === null) abort(403);
+
+        $games = $user->games()->paginate(config()->integer('data.page_size'));
+
+        return Inertia::render('admin/games/game-list', [
+            'results' => GameResource::collection($games)
+        ]);
     }
 
     /**
