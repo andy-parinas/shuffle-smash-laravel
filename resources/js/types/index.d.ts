@@ -54,6 +54,15 @@ export interface Game {
     updated_at: string;
 }
 
+export interface Club {
+    id: number;
+    uuid: string;
+    name: string;
+    location: string;
+    description: string;
+    slug: string;
+}
+
 export enum GameStatus {
     Scheduled = 0,
     Ongoing = 1,

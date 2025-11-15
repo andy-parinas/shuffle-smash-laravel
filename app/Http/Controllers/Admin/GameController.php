@@ -31,9 +31,16 @@ class GameController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
+    public function create(Request $request)
     {
-        return Inertia::render('admin/games/game-create');
+        $user = $request->user();
+        if($user === null) abort(403);
+
+        $clubs = $user->clubs;
+
+        return Inertia::render('admin/games/game-create', [
+            'clubs' => $clubs
+        ]);
     }
 
     /**
