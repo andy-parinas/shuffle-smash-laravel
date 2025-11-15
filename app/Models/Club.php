@@ -37,4 +37,12 @@ class Club extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+    /**
+     * @return HasMany<Location, $this>
+     */
+    public function locations(): HasMany
+    {
+        return $this->hasMany(Location::class);
+    }
 }

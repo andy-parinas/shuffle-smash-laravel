@@ -5,6 +5,8 @@ namespace Database\Factories;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
 use App\Models\Club;
+use App\Models\Location;
+
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Game>
  */
@@ -24,6 +26,7 @@ class GameFactory extends Factory
             'available_slots' => $this->faker->numberBetween(5, 50),
             'unique_key' => Str::random(10),
             'club_id' => Club::factory(),
+            'location_id' => Location::factory()
         ];
     }
 }

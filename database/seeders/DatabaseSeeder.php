@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\Player;
 use App\Models\Game;
 use App\Models\Club;
+use App\Models\Location;
 use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -31,7 +32,7 @@ class DatabaseSeeder extends Seeder
         $players = Player::factory(20)->create();
 
         // 2️⃣ Create Clubs and attach random players
-        $clubs = Club::factory(5)
+        Club::factory(5)
             ->create([
                 'user_id' => $user->id
             ])
@@ -40,19 +41,29 @@ class DatabaseSeeder extends Seeder
                 $club->players()->attach(
                     $players->random(rand(5, 10))->pluck('id')->toArray()
                 );
-            });
 
-        // 3️⃣ Create Games for each Club
-        $clubs->each(function (Club $club) use ($players) {
-            Game::factory(3)
-                ->for($club) // assign this game to the club
-                ->create()
-                ->each(function (Game $game) use ($players) {
-                    // Attach random players to each game
-                    $game->players()->attach(
-                        $players->random(rand(3, 8))->pluck('id')->toArray()
-                    );
-                });
-        });
+                // Create 5 locations for the club
+                $locations = Location::factory()
+                    ->count(5)
+                    ->for($club)
+                    ->create();
+
+                // Create games per club and assign random location
+                Game::factory(3)
+                    ->for($club) // assign this game to the club
+                    ->state(function () use ($club) {
+                        $location = $club->locations->random();
+                        return [
+                            'location_id' => $location->id
+                        ];
+                    })
+                    ->create()
+                    ->each(function (Game $game) use ($club) {
+                        // Attach random players to each game
+                        $game->players()->attach(
+                            $club->players->random(rand(2, 4))->pluck('id')->toArray()
+                        );
+                    });
+            });
     }
 }
