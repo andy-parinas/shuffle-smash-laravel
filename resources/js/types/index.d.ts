@@ -54,6 +54,13 @@ export interface Game {
     updated_at: string;
 }
 
+export enum GameStatus {
+    Scheduled = 0,
+    Ongoing = 1,
+    Finished = 2,
+    Canceled = 3,
+}
+
 export interface PaginationLink {
     url: string | null;
     label: string;

@@ -4,6 +4,7 @@ namespace App\Http\Resources;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use App\Enums\GameStatus;
 
 class GameResource extends JsonResource
 {
@@ -15,9 +16,12 @@ class GameResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id'             => $this->id,
+            'id'              => $this->id,
             'location'        => $this->location,
-            'status'          => $this->status,
+            'status'          => $this->status instanceof GameStatus
+                ? $this->status->name
+                : GameStatus::from((int) $this->status)->name,
+            'schedule'        => $this->schedule,
             'available_slots' => $this->available_slots,
             'unique_key'      => $this->unique_key,
         ];

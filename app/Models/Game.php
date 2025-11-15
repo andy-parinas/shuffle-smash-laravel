@@ -2,15 +2,25 @@
 
 namespace App\Models;
 
+use App\Enums\GameStatus;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Support\Carbon;
 
 class Game extends Model
 {
     /** @use HasFactory<\Database\Factories\GameFactory> */
     use HasFactory;
+
+    /**
+     * @var array<string, class-string|string>
+     */
+    protected $casts = [
+        'status' => GameStatus::class,
+    ];
 
     /**
      * @return BelongsToMany<Player, $this>
@@ -26,5 +36,19 @@ class Game extends Model
     public function club(): BelongsTo
     {
         return $this->belongsTo(Club::class);
+    }
+
+    /**
+     * Format the schedule as Australian date with AM/PM time.
+     */
+    protected function schedule(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value) => $value === null
+                ? null
+                : Carbon::parse($value)
+                    ->setTimezone('Australia/Brisbane')
+                    ->format('d/m/Y h:i A'),
+        );
     }
 }
