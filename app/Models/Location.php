@@ -11,6 +11,14 @@ class Location extends Model
     /** @use HasFactory<\Database\Factories\LocationFactory> */
     use HasFactory;
 
+    protected $fillable = [
+        'name',
+        'street',
+        'suburb',
+        'postcode',
+        'state',
+        'country'
+    ];
 
     /**
      * @return BelongsTo<Club, $this>

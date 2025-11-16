@@ -107,6 +107,9 @@ export default function GameCreate({ clubs }: Props) {
                     open={openLocationCreate}
                     setOpen={setOpenLocationCreate}
                     clubUuid={formData.clubUuid}
+                    onLocationSubmitted={() =>
+                        handleClubSelect(formData.clubUuid)
+                    }
                 />
             </div>
         </AppLayout>
