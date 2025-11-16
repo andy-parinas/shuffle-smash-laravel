@@ -16,14 +16,19 @@ import {
 import { cn } from '@/lib/utils';
 import { Location } from '@/types';
 import { Check, ChevronsUpDown } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 interface Props {
     locations: Location[];
     openDialog: () => void;
+    onLocationSelected: (location: Location) => void;
 }
 
-export default function LocationSelect({ locations, openDialog }: Props) {
+export default function LocationSelect({
+    locations,
+    openDialog,
+    onLocationSelected,
+}: Props) {
     const [open, setOpen] = useState(false);
     const [value, setValue] = useState(0);
     const selectedLocation = useMemo(() => {
@@ -33,6 +38,12 @@ export default function LocationSelect({ locations, openDialog }: Props) {
 
         return locations.find((loc) => loc.id === value) ?? null;
     }, [value, locations]);
+
+    useEffect(() => {
+        if (onLocationSelected && selectedLocation) {
+            onLocationSelected(selectedLocation);
+        }
+    }, [onLocationSelected, selectedLocation]);
 
     return (
         <Field>

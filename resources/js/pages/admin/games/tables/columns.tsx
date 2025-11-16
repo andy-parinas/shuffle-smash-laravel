@@ -7,7 +7,7 @@ export const columns: ColumnDef<Game>[] = [
         header: 'Id',
     },
     {
-        accessorKey: 'location',
+        accessorKey: 'location.name',
         header: 'Location',
     },
     {

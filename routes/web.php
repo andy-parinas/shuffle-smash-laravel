@@ -20,6 +20,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('admin/games', [GameController::class, 'index'])->name('admin.games.index');
     Route::post('admin/games', [GameController::class, 'store'])->name('admin.games.store');
     Route::get('admin/games/create', [GameController::class, 'create'])->name('admin.games.create');
+    Route::get('admin/games/{uniqueKey}', [GameController::class, 'show'])->name('admin.games.show');
 });
 
 Route::prefix('api')->middleware(['auth'])->name('api.')->group(function(){

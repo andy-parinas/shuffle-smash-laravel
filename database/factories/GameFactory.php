@@ -20,7 +20,6 @@ class GameFactory extends Factory
     public function definition(): array
     {
         return [
-            'location' => $this->faker->city(),
             'schedule' => $this->faker->dateTimeBetween('+1 day', '+1 month'),
             'status' => $this->faker->numberBetween(0, 2),
             'available_slots' => $this->faker->numberBetween(5, 50),

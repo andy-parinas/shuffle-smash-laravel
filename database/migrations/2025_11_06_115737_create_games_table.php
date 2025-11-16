@@ -15,7 +15,6 @@ return new class extends Migration
     {
         Schema::create('games', function (Blueprint $table) {
             $table->id();
-            $table->string('location');
             $table->dateTime('schedule');
             $table->integer('status');
             $table->integer('available_slots');

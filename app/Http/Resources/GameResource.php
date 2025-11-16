@@ -17,7 +17,7 @@ class GameResource extends JsonResource
     {
         return [
             'id'              => $this->id,
-            'location'        => $this->location,
+            'location'        => new LocationResource($this->whenLoaded('location')),
             'status'          => $this->status instanceof GameStatus
                 ? $this->status->name
                 : GameStatus::from((int) $this->status)->name,

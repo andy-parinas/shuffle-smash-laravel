@@ -20,6 +20,7 @@ class GameController extends Controller
         if($user === null) abort(403);
 
         $games = $user->games()
+            ->with(['location'])
             ->orderBy('schedule', 'desc')
             ->paginate(config()->integer('data.page_size'));
 
@@ -48,15 +49,35 @@ class GameController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        //    $user = $request->user();
+        //     if ($user === null) abort(403);
+
+        //     // Validate input (adjust rules to match your Game model)
+        //     $data = $request->validate([
+        //         'schedule' => 'required|date',
+        //         'home_club_id' => 'required|exists:clubs,id',
+        //         'away_club_id' => 'required|exists:clubs,id|different:home_club_id',
+        //         'venue' => 'nullable|string|max:255',
+        //     ]);
+
+        //     $user->games()->create($data);
+
+            return redirect()->route('admin.games.index');
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(Game $game)
+    public function show(Request $request, string $uniqueKey)
     {
-        //
+        $user = $this->getAuthenticatedUser($request);
+
+        $game = $user->games()->where('unique_key', $uniqueKey)->findOrFail();
+
+
+        return Inertia::render();
+
+
     }
 
     /**

@@ -1,16 +1,19 @@
 import {
     FieldDescription,
     FieldGroup,
+    FieldLabel,
     FieldLegend,
     FieldSet,
 } from '@/components/ui/field';
 
 import DebugValue from '@/components/debug-value';
+import { Button } from '@/components/ui/button';
 import AppLayout from '@/layouts/app-layout';
 import admin from '@/routes/admin';
 import api from '@/routes/api';
 import { BreadcrumbItem, Club, Location } from '@/types';
-import { Head, useForm } from '@inertiajs/react';
+import { Field, Input } from '@headlessui/react';
+import { Head, router, useForm } from '@inertiajs/react';
 import axios from 'axios';
 import { FormEvent, useCallback, useState } from 'react';
 import ClubSelect from './forms/club-select';
@@ -43,9 +46,13 @@ export default function GameCreate({ clubs }: Props) {
 
     const [openLocationCreate, setOpenLocationCreate] = useState(false);
 
-    const { data: formData, setData } = useForm({
+    const {
+        data: formData,
+        setData,
+        post,
+    } = useForm({
         clubUuid: '',
-        location: '',
+        location: 0,
         schedule: '',
         slots: '',
     });
@@ -60,12 +67,20 @@ export default function GameCreate({ clubs }: Props) {
 
                 setLocations(data.results);
                 setData('clubUuid', clubUuid);
+                setData('location', 0);
             } catch (error: unknown) {
                 console.error(error);
             } finally {
                 console.log('completed');
                 setFetchingClub(false);
             }
+        },
+        [setData],
+    );
+
+    const handleLocationSelect = useCallback(
+        (location: Location) => {
+            setData('location', location.id);
         },
         [setData],
     );
@@ -79,6 +94,7 @@ export default function GameCreate({ clubs }: Props) {
 
     const handleFormSubmit = (e: FormEvent) => {
         e.preventDefault();
+        post(admin.games.store.url());
     };
 
     return (
@@ -91,7 +107,7 @@ export default function GameCreate({ clubs }: Props) {
                     <FieldSet>
                         <FieldLegend>New Game</FieldLegend>
                         <FieldDescription>
-                            Create a new Game for your club
+                            Organise a new Game for your club
                         </FieldDescription>
                         <FieldGroup>
                             <ClubSelect
@@ -103,17 +119,57 @@ export default function GameCreate({ clubs }: Props) {
                             <div>Loading data for selected club</div>
                         )}
                         {locations.length > 0 && !fetchingClub && (
-                            <FieldGroup>
-                                <LocationSelect
-                                    locations={locations}
-                                    openDialog={() =>
-                                        setOpenLocationCreate(true)
-                                    }
-                                />
-                                <DateTimePicker
-                                    onDateChanged={handleScheduleChange}
-                                />
-                            </FieldGroup>
+                            <FieldSet>
+                                <FieldGroup>
+                                    <LocationSelect
+                                        locations={locations}
+                                        openDialog={() =>
+                                            setOpenLocationCreate(true)
+                                        }
+                                        onLocationSelected={
+                                            handleLocationSelect
+                                        }
+                                    />
+                                    <DateTimePicker
+                                        onDateChanged={handleScheduleChange}
+                                    />
+                                </FieldGroup>
+                                <FieldGroup>
+                                    <Field className="flex flex-col gap-3">
+                                        <FieldLabel htmlFor="checkout-7j9-card-number-uw1">
+                                            Number of Slots
+                                        </FieldLabel>
+                                        <Input
+                                            type="number"
+                                            id="slots"
+                                            placeholder="Number of slots"
+                                            required
+                                            className="w-full rounded-md border border-input bg-background px-2 py-1 shadow-xs hover:bg-accent hover:text-accent-foreground focus:border-gray-300 focus:ring-1 focus:ring-gray-200 focus:outline-none dark:focus:border-gray-600 dark:focus:ring-gray-600"
+                                            onChange={(e) =>
+                                                setData('slots', e.target.value)
+                                            }
+                                        />
+                                        <FieldDescription>
+                                            Enter the number of player slots for
+                                            the game
+                                        </FieldDescription>
+                                    </Field>
+                                </FieldGroup>
+                                <FieldGroup>
+                                    <Field className="flex items-center gap-x-2">
+                                        <Button type="submit">Submit</Button>
+                                        <Button
+                                            variant="outline"
+                                            type="button"
+                                            onClick={() =>
+                                                router.get(admin.games.index())
+                                            }
+                                        >
+                                            Cancel
+                                        </Button>
+                                    </Field>
+                                </FieldGroup>
+                            </FieldSet>
                         )}
                     </FieldSet>
                 </form>
