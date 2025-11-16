@@ -5,6 +5,7 @@ import {
     FieldSet,
 } from '@/components/ui/field';
 
+import DebugValue from '@/components/debug-value';
 import AppLayout from '@/layouts/app-layout';
 import admin from '@/routes/admin';
 import api from '@/routes/api';
@@ -13,6 +14,7 @@ import { Head, useForm } from '@inertiajs/react';
 import axios from 'axios';
 import { FormEvent, useCallback, useState } from 'react';
 import ClubSelect from './forms/club-select';
+import { DateTimePicker } from './forms/date-time-picker';
 import { LocationCreateDialog } from './forms/location-create-dialog';
 import LocationSelect from './forms/location-select';
 
@@ -43,9 +45,9 @@ export default function GameCreate({ clubs }: Props) {
 
     const { data: formData, setData } = useForm({
         clubUuid: '',
-        email: '',
-        password: '',
-        remember: false,
+        location: '',
+        schedule: '',
+        slots: '',
     });
 
     const handleClubSelect = useCallback(
@@ -68,6 +70,13 @@ export default function GameCreate({ clubs }: Props) {
         [setData],
     );
 
+    const handleScheduleChange = useCallback(
+        (date: Date) => {
+            setData('schedule', date.toISOString());
+        },
+        [setData],
+    );
+
     const handleFormSubmit = (e: FormEvent) => {
         e.preventDefault();
     };
@@ -76,6 +85,8 @@ export default function GameCreate({ clubs }: Props) {
         <AppLayout breadcrumbs={breadcrumbs}>
             <Head title="Dashboard" />
             <div className="mx-auto flex h-full w-3/4 flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
+                <DebugValue>{JSON.stringify(formData)}</DebugValue>
+
                 <form onSubmit={handleFormSubmit}>
                     <FieldSet>
                         <FieldLegend>New Game</FieldLegend>
@@ -98,6 +109,9 @@ export default function GameCreate({ clubs }: Props) {
                                     openDialog={() =>
                                         setOpenLocationCreate(true)
                                     }
+                                />
+                                <DateTimePicker
+                                    onDateChanged={handleScheduleChange}
                                 />
                             </FieldGroup>
                         )}
