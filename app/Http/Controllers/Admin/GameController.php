@@ -49,17 +49,18 @@ class GameController extends Controller
      */
     public function store(Request $request)
     {
-        //    $user = $request->user();
-        //     if ($user === null) abort(403);
+           $user = $request->user();
+            if ($user === null) abort(403);
 
         //     // Validate input (adjust rules to match your Game model)
-        //     $data = $request->validate([
-        //         'schedule' => 'required|date',
-        //         'home_club_id' => 'required|exists:clubs,id',
-        //         'away_club_id' => 'required|exists:clubs,id|different:home_club_id',
-        //         'venue' => 'nullable|string|max:255',
-        //     ]);
+            $data = $request->validate([
+                'schedule' => 'required|date',
+                'clubUuid' => 'required|exists:clubs,uuid',
+                'location' => 'required|exists:locations,id',
+                'slots' => 'required|int|min:4|max:500',
+            ]);
 
+            dd($data);
         //     $user->games()->create($data);
 
             return redirect()->route('admin.games.index');

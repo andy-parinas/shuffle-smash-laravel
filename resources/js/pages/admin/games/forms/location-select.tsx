@@ -1,3 +1,4 @@
+import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
 import {
     Command,
@@ -22,12 +23,14 @@ interface Props {
     locations: Location[];
     openDialog: () => void;
     onLocationSelected: (location: Location) => void;
+    error: string | undefined;
 }
 
 export default function LocationSelect({
     locations,
     openDialog,
     onLocationSelected,
+    error,
 }: Props) {
     const [open, setOpen] = useState(false);
     const [value, setValue] = useState(0);
@@ -107,6 +110,7 @@ export default function LocationSelect({
                     </Command>
                 </PopoverContent>
             </Popover>
+            <InputError message={error} />
             <FieldDescription>
                 {selectedLocation &&
                     `${selectedLocation.street}, ${selectedLocation.suburb}`}

@@ -7,6 +7,7 @@ import {
 } from '@/components/ui/field';
 
 import DebugValue from '@/components/debug-value';
+import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
 import AppLayout from '@/layouts/app-layout';
 import admin from '@/routes/admin';
@@ -50,6 +51,8 @@ export default function GameCreate({ clubs }: Props) {
         data: formData,
         setData,
         post,
+        errors,
+        clearErrors,
     } = useForm({
         clubUuid: '',
         location: 0,
@@ -81,8 +84,9 @@ export default function GameCreate({ clubs }: Props) {
     const handleLocationSelect = useCallback(
         (location: Location) => {
             setData('location', location.id);
+            clearErrors('location');
         },
-        [setData],
+        [setData, clearErrors],
     );
 
     const handleScheduleChange = useCallback(
@@ -129,10 +133,12 @@ export default function GameCreate({ clubs }: Props) {
                                         onLocationSelected={
                                             handleLocationSelect
                                         }
+                                        error={errors.location}
                                     />
                                     <DateTimePicker
                                         onDateChanged={handleScheduleChange}
                                     />
+                                    <InputError message={errors.schedule} />
                                 </FieldGroup>
                                 <FieldGroup>
                                     <Field className="flex flex-col gap-3">
@@ -143,16 +149,22 @@ export default function GameCreate({ clubs }: Props) {
                                             type="number"
                                             id="slots"
                                             placeholder="Number of slots"
-                                            required
                                             className="w-full rounded-md border border-input bg-background px-2 py-1 shadow-xs hover:bg-accent hover:text-accent-foreground focus:border-gray-300 focus:ring-1 focus:ring-gray-200 focus:outline-none dark:focus:border-gray-600 dark:focus:ring-gray-600"
-                                            onChange={(e) =>
-                                                setData('slots', e.target.value)
-                                            }
+                                            onChange={(e) => {
+                                                setData(
+                                                    'slots',
+                                                    e.target.value,
+                                                );
+                                                clearErrors('slots');
+                                            }}
                                         />
-                                        <FieldDescription>
-                                            Enter the number of player slots for
-                                            the game
-                                        </FieldDescription>
+                                        <InputError message={errors.slots} />
+                                        {!errors.slots && (
+                                            <FieldDescription>
+                                                Enter the number of player slots
+                                                for the game
+                                            </FieldDescription>
+                                        )}
                                     </Field>
                                 </FieldGroup>
                                 <FieldGroup>
