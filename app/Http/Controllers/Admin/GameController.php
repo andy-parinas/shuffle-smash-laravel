@@ -6,6 +6,7 @@ use App\Enums\GameStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\CreateGameRequest;
 use App\Http\Resources\GameResource;
+use App\Models\Club;
 use App\Models\Game;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -23,7 +24,10 @@ class GameController extends Controller
         $user = $request->user();
         if($user === null) abort(403);
 
-        $games = $user->games()
+        /** @var Club $club */
+        $club = $user->getDefaultClub();
+
+        $games = $club->games()
             ->with(['location'])
             ->orderBy('schedule', 'desc')
             ->paginate(config()->integer('data.page_size'));

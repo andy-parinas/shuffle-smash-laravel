@@ -19,7 +19,6 @@ return new class extends Migration
             $table->string('location');
             $table->text('description');
             $table->string('slug')->unique();
-            $table->foreignIdFor(User::class)->constrained()->restrictOnDelete();
 
             $table->timestamps();
 

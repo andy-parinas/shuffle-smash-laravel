@@ -26,7 +26,6 @@ class ClubFactory extends Factory
             'location' => $this->faker->city(),
             'description' => $this->faker->paragraph(),
             'slug' => Str::slug($name . '-' . $this->faker->unique()->numberBetween(1, 9999)),
-            'user_id' => User::factory()
         ];
     }
 }

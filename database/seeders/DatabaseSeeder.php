@@ -17,7 +17,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $users = User::factory(5)->create();
 
         $user = User::firstOrCreate(
             ['email' => 'test@example.com'],
@@ -33,15 +33,17 @@ class DatabaseSeeder extends Seeder
 
         // 2️⃣ Create Clubs and attach random players
         Club::factory(5)
-            ->create([
-                'user_id' => $user->id
-            ])
-            ->each(function (Club $club) use ($players) {
+            ->create()
+            ->each(function (Club $club, $index) use ($players, $user, $users) {
                 // Each club has between 5–10 players
                 $club->players()->attach(
                     $players->random(rand(5, 10))->pluck('id')->toArray()
                 );
 
+                $club->users()->attach($user->id, ['is_active' => true, 'is_default' => $index === 0]);
+                $club->users()->attach(
+                    $users->random(rand(1, 3))->pluck('id')->toArray()
+                );
                 // Create 5 locations for the club
                 $locations = Location::factory()
                     ->count(5)

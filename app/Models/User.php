@@ -4,6 +4,8 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -52,33 +54,21 @@ class User extends Authenticatable
         ];
     }
 
-        /**
-     * @return HasManyThrough<Game, Club, $this>
+
+    /**
+     * @return BelongsToMany<Club, $this>
      */
-    public function games(): HasManyThrough
+    public function clubs(): BelongsToMany
     {
-        return $this->hasManyThrough(
-            Game::class,
-            Club::class
-        );
+        return $this->belongsToMany(Club::class);
     }
 
     /**
-     * @return HasManyThrough<Player, Club, $this>
+     * @return Model<Club>
      */
-    public function players(): HasManyThrough
+    public function getDefaultClub(): Model
     {
-        return $this->hasManyThrough(
-            Player::class,
-            Club::class
-        );
+        return $this->clubs()->wherePivot('is_default', true)->first();
     }
 
-    /**
-     * @return HasMany<Club, $this>
-     */
-    public function clubs(): HasMany
-    {
-        return $this->hasMany(Club::class);
-    }
 }
