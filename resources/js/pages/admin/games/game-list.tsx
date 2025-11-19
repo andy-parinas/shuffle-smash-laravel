@@ -3,7 +3,7 @@ import AppLayout from '@/layouts/app-layout';
 import admin from '@/routes/admin';
 import type { PaginatedGames } from '@/types';
 import { BreadcrumbItem } from '@/types';
-import { Head, Link, router } from '@inertiajs/react';
+import { Head, Link, router, usePage } from '@inertiajs/react';
 import { columns } from './tables/columns';
 import DataTable from './tables/data-table';
 import Pagination from './tables/pagination';
@@ -29,6 +29,10 @@ export default function GameList({
             { preserveState: true, preserveScroll: true },
         );
     };
+
+    const pageProps = usePage();
+
+    console.log('Page Props', pageProps);
 
     console.log('Games', data, meta);
 
