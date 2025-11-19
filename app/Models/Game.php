@@ -9,11 +9,20 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Str;
 
 class Game extends Model
 {
     /** @use HasFactory<\Database\Factories\GameFactory> */
     use HasFactory;
+
+    protected $fillable = [
+        'location_id',
+        'schedule',
+        'available_slots',
+        'status',
+        'unique_key'
+    ];
 
     /**
      * @var array<string, class-string|string>
@@ -60,5 +69,15 @@ class Game extends Model
         );
     }
 
+    protected $attributes = [
+        'status' => GameStatus::Scheduled,
+    ];
+
+    protected static function booting()
+    {
+        static::creating(function ($model) {
+            $model->unique_key ??= Str::random(16);
+        });
+    }
 
 }

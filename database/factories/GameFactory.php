@@ -23,7 +23,7 @@ class GameFactory extends Factory
             'schedule' => $this->faker->dateTimeBetween('+1 day', '+1 month'),
             'status' => $this->faker->numberBetween(0, 2),
             'available_slots' => $this->faker->numberBetween(5, 50),
-            'unique_key' => Str::random(10),
+            'unique_key' => Str::random(16),
             'club_id' => Club::factory(),
             'location_id' => Location::factory()
         ];

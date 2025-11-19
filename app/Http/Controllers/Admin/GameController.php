@@ -2,10 +2,14 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Enums\GameStatus;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\CreateGameRequest;
 use App\Http\Resources\GameResource;
 use App\Models\Game;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Inertia\Inertia;
 
 class GameController extends Controller
@@ -47,21 +51,20 @@ class GameController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(CreateGameRequest $request)
     {
            $user = $request->user();
             if ($user === null) abort(403);
 
-        //     // Validate input (adjust rules to match your Game model)
-            $data = $request->validate([
-                'schedule' => 'required|date',
-                'clubUuid' => 'required|exists:clubs,uuid',
-                'location' => 'required|exists:locations,id',
-                'slots' => 'required|int|min:4|max:500',
-            ]);
+            $data = $request->validated();
 
-            dd($data);
-        //     $user->games()->create($data);
+            $club = $user->clubs()->where('uuid', $data['clubUuid'])->firstOrFail();
+
+            $club->games()->create([
+                'location_id' => $data['location'],
+                'schedule' => Carbon::parse($data['schedule']),
+                'available_slots' => $data['slots'],
+            ]);
 
             return redirect()->route('admin.games.index');
     }

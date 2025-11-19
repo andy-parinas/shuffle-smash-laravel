@@ -135,10 +135,12 @@ export default function GameCreate({ clubs }: Props) {
                                         }
                                         error={errors.location}
                                     />
+                                </FieldGroup>
+                                <FieldGroup>
                                     <DateTimePicker
                                         onDateChanged={handleScheduleChange}
+                                        error={errors.schedule}
                                     />
-                                    <InputError message={errors.schedule} />
                                 </FieldGroup>
                                 <FieldGroup>
                                     <Field className="flex flex-col gap-3">
