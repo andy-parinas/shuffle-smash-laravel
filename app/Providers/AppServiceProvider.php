@@ -16,7 +16,6 @@ class AppServiceProvider extends ServiceProvider
         $this->app->singleton('ClubContext', function ($app) {
             $clubContext = new ClubContext();
 
-            // Set the club ID from the authenticated user or request
             if ($app['auth']->check()) {
 
                 /** @var Club $club */
