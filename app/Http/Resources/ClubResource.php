@@ -7,6 +7,8 @@ use Illuminate\Http\Resources\Json\JsonResource;
 
 class ClubResource extends JsonResource
 {
+
+
     /**
      * Transform the resource into an array.
      *
@@ -21,6 +23,9 @@ class ClubResource extends JsonResource
             'location'    => $this->location,
             'description' => $this->description,
             'slug'        => $this->slug,
+            'is_default'  => $this->whenPivotLoaded('club_user', function () {
+                return (bool) $this->pivot->is_default;
+            }),
         ];
     }
 }

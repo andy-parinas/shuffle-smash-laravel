@@ -7,31 +7,25 @@ import {
     SelectTrigger,
     SelectValue,
 } from '@/components/ui/select';
+import { Club } from '@/types';
 
-type Club = {
-    id: string;
-    name: string;
-};
 
-const DEFAULT_CLUBS: Club[] = [
-    { id: 'alpha-strikers', name: 'Alpha Strikers' },
-    { id: 'baseline-barrage', name: 'Baseline Barrage' },
-    { id: 'spin-squad', name: 'Spin Squad' },
-];
 
 type ClubSelectProps = {
-    clubs?: Club[];
+    clubs: Club[];
     value?: string;
     onChange?: (clubId: string) => void;
 };
 
 export function ClubSelect({
-    clubs = DEFAULT_CLUBS,
+    clubs,
     value,
     onChange,
 }: ClubSelectProps) {
+
+
     const [selectedClub, setSelectedClub] = React.useState(
-        value ?? clubs[0]?.id ?? '',
+        value ??  String(clubs.find(c => c.is_default )?.id ?? ''),
     );
 
     const handleValueChange = (clubId: string) => {
@@ -46,7 +40,7 @@ export function ClubSelect({
             </SelectTrigger>
             <SelectContent>
                 {clubs.map((club) => (
-                    <SelectItem key={club.id} value={club.id}>
+                    <SelectItem key={club.id} value={String(club.id)}>
                         {club.name}
                     </SelectItem>
                 ))}

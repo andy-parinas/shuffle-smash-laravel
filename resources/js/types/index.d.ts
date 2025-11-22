@@ -61,6 +61,7 @@ export interface Club {
     location: string;
     description: string;
     slug: string;
+    is_default: boolean;
 }
 
 export interface Location {
@@ -109,4 +110,18 @@ export interface PageMeta {
     per_page: number;
     to: number | null;
     total: number;
+}
+
+export interface SharedProps {
+    [key: string]: any;
+    name: string;
+    quote: {
+        message: string;
+        author: string;
+    };
+    auth: {
+        user: User | null;
+    };
+    sidebarOpen: boolean;
+    clubs: Club[];
 }

@@ -2,9 +2,11 @@
 
 namespace App\Http\Middleware;
 
+use App\Http\Resources\ClubResource;
 use App\Services\ClubContext;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Inertia\Middleware;
 
 class HandleInertiaRequests extends Middleware
@@ -41,6 +43,17 @@ class HandleInertiaRequests extends Middleware
 
         $club = app()->has('ClubContext') ? app('ClubContext')->getClub() : null;
 
+        $user = $request->user();
+
+        $clubs = [];
+        if($user !== null){
+            $clubs = Cache::remember('clubs_list', 3600, function () use ($user) {
+                return $user->clubs()
+                        ->wherePivot('is_active', true)
+                        ->withPivot('is_active', 'is_default')
+                        ->get();
+            });
+        }
 
         return [
             ...parent::share($request),
@@ -50,7 +63,7 @@ class HandleInertiaRequests extends Middleware
                 'user' => $request->user(),
             ],
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
-            'club' => $club,
+            'clubs' => ClubResource::collection($clubs),
         ];
     }
 }
