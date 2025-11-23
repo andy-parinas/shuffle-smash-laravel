@@ -17,7 +17,7 @@ interface Props {
 
 const ClubsContext = createContext<ClubsContextValue | undefined>(undefined);
 
-export function ClubsProvider({ children }: Props) {
+export function ClubsContextProvider({ children }: Props) {
 
     const {clubs, selectedClubId: sessionClubId}  = usePage<SharedProps>().props;
 

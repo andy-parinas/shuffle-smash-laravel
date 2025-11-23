@@ -1,7 +1,7 @@
 import AppLayoutTemplate from '@/layouts/app/app-sidebar-layout';
 import { type BreadcrumbItem } from '@/types';
 import { type ReactNode } from 'react';
-import { ClubsProvider } from '@/context/ClubsContextProvider';
+import { ClubsContextProvider } from '@/context/ClubsContextProvider';
 
 interface AppLayoutProps {
     children: ReactNode;
@@ -9,9 +9,9 @@ interface AppLayoutProps {
 }
 
 export default ({ children, breadcrumbs, ...props }: AppLayoutProps) => (
-    <ClubsProvider>
+    <ClubsContextProvider>
         <AppLayoutTemplate breadcrumbs={breadcrumbs} {...props}>
             {children}
         </AppLayoutTemplate>
-    </ClubsProvider>
+    </ClubsContextProvider>
 );

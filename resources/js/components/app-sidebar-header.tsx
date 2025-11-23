@@ -19,8 +19,13 @@ export function AppSidebarHeader({
                     <SidebarTrigger className="-ml-1" />
                     <Breadcrumbs breadcrumbs={breadcrumbs} />
                 </div>
-                <ClubSelect clubs={clubs} selectedClub={selectedClub}
-                            onChange={(value: string) => selectClub(Number(value))} />
+                <div className='flex items-center gap-2'>
+                    <span className="px-3 py-1 bg-gray-100 text-gray-700 text-xs font-semibold rounded-full uppercase tracking-wide">
+                      My Club
+                    </span>
+                    <ClubSelect clubs={clubs} selectedClub={selectedClub}
+                                onChange={(value: string) => selectClub(Number(value))} />
+                </div>
             </div>
         </header>
     );
