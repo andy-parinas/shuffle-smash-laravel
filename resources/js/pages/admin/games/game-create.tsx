@@ -105,8 +105,6 @@ export default function GameCreate({ clubs }: Props) {
         <AppLayout breadcrumbs={breadcrumbs}>
             <Head title="Dashboard" />
             <div className="mx-auto flex h-full w-3/4 flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
-                <DebugValue>{JSON.stringify(formData)}</DebugValue>
-
                 <form onSubmit={handleFormSubmit}>
                     <FieldSet>
                         <FieldLegend>New Game</FieldLegend>

@@ -13,28 +13,19 @@ import { Club } from '@/types';
 
 type ClubSelectProps = {
     clubs: Club[];
-    value?: string;
+    selectedClub: Club|null;
     onChange?: (clubId: string) => void;
 };
 
 export function ClubSelect({
     clubs,
-    value,
+    selectedClub,
     onChange,
 }: ClubSelectProps) {
 
 
-    const [selectedClub, setSelectedClub] = React.useState(
-        value ??  String(clubs.find(c => c.is_default )?.id ?? ''),
-    );
-
-    const handleValueChange = (clubId: string) => {
-        setSelectedClub(clubId);
-        onChange?.(clubId);
-    };
-
     return (
-        <Select value={selectedClub} onValueChange={handleValueChange}>
+        <Select value={String(selectedClub? selectedClub.id : '')} onValueChange={onChange}>
             <SelectTrigger className="w-48">
                 <SelectValue placeholder="Select a club" />
             </SelectTrigger>

@@ -30,12 +30,6 @@ export default function GameList({
         );
     };
 
-    // const pageProps = usePage();
-    //
-    // console.log('Page Props', pageProps);
-    //
-    // console.log('Games', data, meta);
-
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
             <Head title="Dashboard" />
