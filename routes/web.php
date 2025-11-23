@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\GameController;
 use App\Http\Controllers\Api\LocationController;
+use App\Http\Controllers\SessionController;
 use App\Http\Middleware\ResolveClubContext;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -22,6 +23,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('admin/games', [GameController::class, 'store'])->name('admin.games.store');
     Route::get('admin/games/create', [GameController::class, 'create'])->name('admin.games.create');
     Route::get('admin/games/{uniqueKey}', [GameController::class, 'show'])->name('admin.games.show');
+
+    Route::post('/session/club', [SessionController::class, 'clubStore'])
+        ->name('session.club.store');
 });
 
 Route::prefix('api')->middleware(['auth'])->name('api.')->group(function(){

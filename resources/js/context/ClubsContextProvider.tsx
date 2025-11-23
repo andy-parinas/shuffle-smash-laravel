@@ -1,6 +1,7 @@
 import React, { createContext, useMemo, useState, useContext } from 'react';
 import { Club, SharedProps } from '@/types';
-import { usePage } from '@inertiajs/react';
+import { router, usePage } from '@inertiajs/react';
+import session from '@/routes/session';
 
 type ClubsContextValue = {
     clubs: Club[];
@@ -18,14 +19,18 @@ const ClubsContext = createContext<ClubsContextValue | undefined>(undefined);
 
 export function ClubsProvider({ children }: Props) {
 
-    const {clubs}  = usePage<SharedProps>().props;
+    const {clubs, selectedClubId: sessionClubId}  = usePage<SharedProps>().props;
+
+    console.log('ClubsProvider clubs:', sessionClubId);
 
     const [selectedClubId, setSelectedClubId] = useState<number | null>(
-        clubs.find(c => c.is_default )?.id ?? null
+        sessionClubId? sessionClubId :  (clubs.find(c => c.is_default )?.id ?? null)
     );
 
     const selectClub = (clubId: number) => {
         setSelectedClubId(clubId);
+
+        router.post(session.club.store(), { club_id: clubId });
     };
 
     const selectedClub = useMemo(

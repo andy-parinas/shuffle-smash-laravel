@@ -124,4 +124,5 @@ export interface SharedProps {
     };
     sidebarOpen: boolean;
     clubs: Club[];
+    selectedClubId: number | null;
 }
