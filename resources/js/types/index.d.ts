@@ -126,3 +126,10 @@ export interface SharedProps {
     clubs: Club[];
     selectedClubId: number | null;
 }
+
+export interface GameFormData {
+    clubUuid: string;
+    location: number;
+    schedule: string;
+    slots: string;
+}

@@ -10,9 +10,9 @@ import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
 import admin from '@/routes/admin';
 import api from '@/routes/api';
-import { BreadcrumbItem, Club, Location } from '@/types';
+import { BreadcrumbItem, Club, GameFormData, Location } from '@/types';
 import { Field, Input } from '@headlessui/react';
-import {  router, useForm } from '@inertiajs/react';
+import { InertiaFormProps, router, useForm } from '@inertiajs/react';
 import axios from 'axios';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import { useClubs } from '@/context/ClubsContextProvider';
@@ -21,14 +21,14 @@ import { DateTimePicker } from '@/pages/admin/games/forms/date-time-picker';
 
 
 interface Props {
-    clubs: Club[];
+    form: InertiaFormProps<GameFormData>
 }
 
 interface Response {
     results: Location[];
 }
 
-export default function GameForm() {
+export default function GameForm({ form }: Props) {
     const [locations, setLocations] = useState<Location[]>([]);
     const [fetchingClub, setFetchingClub] = useState(false);
 

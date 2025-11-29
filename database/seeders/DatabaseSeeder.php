@@ -31,6 +31,13 @@ class DatabaseSeeder extends Seeder
          // 1️⃣ Create Players
         $players = Player::factory(20)->create();
 
+        User::all()->each(function (User $user) {
+            Location::factory()
+                ->count(5)
+                ->for($user)
+                ->create();
+        });
+
         // 2️⃣ Create Clubs and attach random players
         Club::factory(5)
             ->create()
@@ -44,17 +51,13 @@ class DatabaseSeeder extends Seeder
                 $club->users()->attach(
                     $users->random(rand(1, 3))->pluck('id')->toArray()
                 );
-                // Create 5 locations for the club
-                $locations = Location::factory()
-                    ->count(5)
-                    ->for($club)
-                    ->create();
+
 
                 // Create games per club and assign random location
                 Game::factory(3)
                     ->for($club) // assign this game to the club
-                    ->state(function () use ($club) {
-                        $location = $club->locations->random();
+                    ->state(function () use ($club, $user) {
+                        $location = $user->locations()->inRandomOrder()->first();
                         return [
                             'location_id' => $location->id
                         ];

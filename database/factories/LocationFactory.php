@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Club;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -26,7 +27,7 @@ class LocationFactory extends Factory
             'state' => $this->faker->randomElement($states),
             'postcode' => (int) $this->faker->regexify('[0-9]{4}'),
             'country' => 'Australia',
-            'club_id' => Club::factory(),
+            'user_id' => User::factory(),
         ];
     }
 }

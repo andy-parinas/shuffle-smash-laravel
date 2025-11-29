@@ -24,9 +24,9 @@ class Location extends Model
     /**
      * @return BelongsTo<Club, $this>
      */
-    public function club(): BelongsTo
+    public function user(): BelongsTo
     {
-        return $this->belongsTo(Club::class);
+        return $this->belongsTo(User::class);
     }
 
     /**

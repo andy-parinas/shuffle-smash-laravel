@@ -63,6 +63,15 @@ class User extends Authenticatable
         return $this->belongsToMany(Club::class);
     }
 
+
+    /**
+     * @return HasMany<Location, $this>
+     */
+    public function locations(): HasMany
+    {
+        return $this->hasMany(Location::class);
+    }
+
     /**
      * @return Model<Club>
      */

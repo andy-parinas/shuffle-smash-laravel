@@ -50,10 +50,11 @@ class Game extends Model
     /**
      * @return BelongsTo<Location, $this>
      */
-    public function location() : BelongsTo
+    public function location(): BelongsTo
     {
         return $this->belongsTo(Location::class);
     }
+
 
     /**
      * Format the schedule as Australian date with AM/PM time.
