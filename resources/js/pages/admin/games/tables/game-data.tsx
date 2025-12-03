@@ -1,29 +1,18 @@
-import DataTable from '@/pages/admin/games/tables/data-table';
-import { columns } from '@/pages/admin/games/tables/columns';
 import { Button } from '@/components/ui/button';
-import { Link } from '@inertiajs/react';
-import admin from '@/routes/admin';
+import { columns } from '@/pages/admin/games/tables/columns';
+import DataTable from '@/pages/admin/games/tables/data-table';
 import Pagination from '@/pages/admin/games/tables/pagination';
+import admin from '@/routes/admin';
 import { PaginatedGames } from '@/types';
-import { useClubs } from '@/context/ClubsContextProvider';
-import { useEffect } from 'react';
-
+import { Link } from '@inertiajs/react';
 
 interface Props {
     games: PaginatedGames;
     handlePageChange: (page: number) => void;
 }
 
-export default function GameData({ games, handlePageChange }: Props)
-{
+export default function GameData({ games, handlePageChange }: Props) {
     const { data, meta } = games;
-
-    const {selectedClub} = useClubs();
-
-    useEffect(() => {
-        console.log('selectedClub in GameData:', selectedClub);
-
-    }, [selectedClub]);
 
     return (
         <div>
@@ -35,5 +24,5 @@ export default function GameData({ games, handlePageChange }: Props)
                 <Pagination onPageChange={handlePageChange} meta={meta} />
             </div>
         </div>
-    )
+    );
 }

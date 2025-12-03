@@ -72,12 +72,4 @@ class User extends Authenticatable
         return $this->hasMany(Location::class);
     }
 
-    /**
-     * @return Model<Club>
-     */
-    public function getDefaultClub(): Model
-    {
-        return $this->clubs()->wherePivot('is_default', true)->first();
-    }
-
 }

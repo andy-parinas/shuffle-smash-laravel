@@ -22,23 +22,7 @@ class GameController extends Controller
     public function index(Request $request)
     {
 
-        $user = $request->user();
-        if($user === null) abort(403);
-
-        if (Session::has('selected_club_id')) {
-            $clubId = Session::get('selected_club_id');
-            $club = $user->clubs()->where('clubs.id', $clubId)->first();
-            if ($club === null) {
-                abort(403, 'You do not have access to the selected club.');
-            }
-        }else {
-            /** @var Club $club */
-            $club = $user->getDefaultClub();
-        }
-
-
-        $games = $club->games()
-            ->with(['location'])
+        $games = Game::query()
             ->orderBy('schedule', 'desc')
             ->paginate(config()->integer('data.page_size'));
 

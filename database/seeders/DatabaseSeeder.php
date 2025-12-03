@@ -38,30 +38,15 @@ class DatabaseSeeder extends Seeder
                 ->create();
         });
 
-        // 2️⃣ Create Clubs and attach random players
-        Club::factory(5)
+         // Create games per club and assign random location
+        Game::factory(15)
             ->create()
-            ->each(function (Club $club, $index) use ($players, $user, $users) {
-                // Each club has between 5–10 players
-                $club->players()->attach(
-                    $players->random(rand(5, 10))->pluck('id')->toArray()
+            ->each(function (Game $game) use ($players) {
+                // Attach random players to each game
+                $game->players()->attach(
+                    $players->random(rand(2, 4))->pluck('id')->toArray()
                 );
-
-                $club->users()->attach($user->id, ['is_active' => true, 'is_default' => $index === 0]);
-                $club->users()->attach(
-                    $users->random(rand(1, 3))->pluck('id')->toArray()
-                );
-
-
-                // Create games per club and assign random location
-                Game::factory(15)
-                    ->create()
-                    ->each(function (Game $game) use ($club) {
-                        // Attach random players to each game
-                        $game->players()->attach(
-                            $club->players->random(rand(2, 4))->pluck('id')->toArray()
-                        );
-                    });
             });
+
     }
 }
