@@ -6,6 +6,7 @@ import { Head, useForm } from '@inertiajs/react';
 import {  useState } from 'react';
 import { LocationCreateDialog } from './forms/location-create-dialog';
 import GameForm from '@/pages/admin/games/forms/game-form';
+import GameHeader from '@/pages/admin/games/components/game-header';
 
 const breadcrumbs: BreadcrumbItem[] = [
     {
@@ -41,6 +42,7 @@ export default function GameCreate() {
         <AppLayout breadcrumbs={breadcrumbs}>
             <Head title="Dashboard" />
             <div className="mx-auto flex h-full w-3/4 flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
+                <GameHeader title="Create New Game For Club:" />
                 <GameForm form={form} />
                 <LocationCreateDialog
                     open={openLocationCreate}

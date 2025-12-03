@@ -54,14 +54,7 @@ class DatabaseSeeder extends Seeder
 
 
                 // Create games per club and assign random location
-                Game::factory(3)
-                    ->for($club) // assign this game to the club
-                    ->state(function () use ($club, $user) {
-                        $location = $user->locations()->inRandomOrder()->first();
-                        return [
-                            'location_id' => $location->id
-                        ];
-                    })
+                Game::factory(15)
                     ->create()
                     ->each(function (Game $game) use ($club) {
                         // Attach random players to each game

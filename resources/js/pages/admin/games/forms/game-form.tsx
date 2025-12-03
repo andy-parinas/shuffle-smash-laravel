@@ -118,10 +118,6 @@ export default function GameForm({ form }: Props) {
     return (
         <form onSubmit={handleFormSubmit}>
             <FieldSet>
-                <FieldLegend>New Game</FieldLegend>
-                <FieldDescription>
-                    Organise a new Game for your club
-                </FieldDescription>
                 {fetchingClub && (
                     <div>Loading data for selected club</div>
                 )}

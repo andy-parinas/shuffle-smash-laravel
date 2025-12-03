@@ -10,6 +10,7 @@ use App\Models\Club;
 use App\Models\Game;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
 
@@ -24,8 +25,17 @@ class GameController extends Controller
         $user = $request->user();
         if($user === null) abort(403);
 
-        /** @var Club $club */
-        $club = $user->getDefaultClub();
+        if (Session::has('selected_club_id')) {
+            $clubId = Session::get('selected_club_id');
+            $club = $user->clubs()->where('clubs.id', $clubId)->first();
+            if ($club === null) {
+                abort(403, 'You do not have access to the selected club.');
+            }
+        }else {
+            /** @var Club $club */
+            $club = $user->getDefaultClub();
+        }
+
 
         $games = $club->games()
             ->with(['location'])

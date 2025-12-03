@@ -19,8 +19,7 @@ return new class extends Migration
             $table->integer('status');
             $table->integer('available_slots');
             $table->string('unique_key')->unique();
-            $table->foreignIdFor(Club::class);
-            $table->foreignIdFor(Location::class);
+            $table->text('details');
             $table->timestamps();
         });
     }

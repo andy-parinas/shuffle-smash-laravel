@@ -24,8 +24,7 @@ class GameFactory extends Factory
             'status' => $this->faker->numberBetween(0, 2),
             'available_slots' => $this->faker->numberBetween(5, 50),
             'unique_key' => Str::random(16),
-            'club_id' => Club::factory(),
-            'location_id' => Location::factory()
+            'details' => $this->faker->paragraph()
         ];
     }
 }

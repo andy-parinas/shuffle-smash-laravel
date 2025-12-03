@@ -7,6 +7,10 @@ import { Head, Link, router, usePage } from '@inertiajs/react';
 import { columns } from './tables/columns';
 import DataTable from './tables/data-table';
 import Pagination from './tables/pagination';
+import AdminLayout from '@/pages/admin/admin-layout';
+import { useClubs } from '@/context/ClubsContextProvider';
+import GameHeader from '@/pages/admin/games/components/game-header';
+import GameData from '@/pages/admin/games/tables/game-data';
 
 const breadcrumbs: BreadcrumbItem[] = [
     {
@@ -20,8 +24,9 @@ export default function GameList({
 }: {
     results: PaginatedGames;
 }) {
-    const { data, meta } = games;
 
+    const { data, meta } = games;
+    
     const handlePageChange = (page: number) => {
         router.get(
             admin.games.index(),
@@ -30,10 +35,11 @@ export default function GameList({
         );
     };
 
+
     return (
-        <AppLayout breadcrumbs={breadcrumbs}>
-            <Head title="Dashboard" />
+        <AdminLayout breadcrumbs={breadcrumbs} title="Games">
             <div className="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
+                <GameHeader title='Game Listing For club: ' />
                 <DataTable columns={columns} data={data} />
                 <div className="flex items-center justify-between">
                     <Button asChild variant="outline" size="sm">
@@ -42,6 +48,6 @@ export default function GameList({
                     <Pagination onPageChange={handlePageChange} meta={meta} />
                 </div>
             </div>
-        </AppLayout>
+        </AdminLayout>
     );
 }
