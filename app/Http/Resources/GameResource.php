@@ -26,7 +26,8 @@ class GameResource extends JsonResource
             'available_slots' => $this->available_slots,
             'num_of_courts' => $this->num_of_courts,
             'unique_key'      => $this->unique_key,
-            'details' => $this->details
+            'details' => $this->details,
+            'players' => $this->whenLoaded('players')
         ];
     }
 }

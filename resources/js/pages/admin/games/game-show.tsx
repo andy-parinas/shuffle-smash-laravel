@@ -3,7 +3,9 @@ import AppLayout from '@/layouts/app-layout';
 import admin from '@/routes/admin';
 import { BreadcrumbItem, Game } from '@/types';
 import { Head } from '@inertiajs/react';
-import { Calendar, Clock, Trophy, Users } from 'lucide-react';
+import { Calendar, Clock, TrashIcon, Trophy, Users } from 'lucide-react';
+import InfoCard from './components/info-card';
+import StatCard from './components/stat-card';
 
 interface Props {
     game: Game;
@@ -47,7 +49,7 @@ export default function GameShow({ game }: Props) {
             <Head title="Dashboard" />
             <div className="py-12">
                 <div className="mx-auto max-w-7xl sm:px-6 lg:px-8">
-                    <div className="overflow-hidden bg-white shadow-sm sm:rounded-lg">
+                    <div className="overflow-hidde">
                         <div className="space-y-6 p-6">
                             {/* Header */}
                             <div className="flex items-center justify-between">
@@ -71,118 +73,48 @@ export default function GameShow({ game }: Props) {
                             </div>
 
                             {/* Game Info Cards */}
-                            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
-                                <div className="rounded-lg border bg-white p-4 shadow-sm">
-                                    <div className="mb-2 flex items-center justify-between">
-                                        <span className="text-sm font-medium text-gray-600">
-                                            Schedule
-                                        </span>
-                                        <Calendar className="h-4 w-4 text-gray-400" />
-                                    </div>
-                                    <div className="text-2xl font-bold text-gray-900">
-                                        {game.schedule}
-                                    </div>
-                                </div>
+                            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-2">
+                                <StatCard
+                                    title="Schedule"
+                                    value={game.schedule}
+                                    icon={<Calendar className="h-4 w-4" />}
+                                />
 
-                                <div className="rounded-lg border bg-white p-4 shadow-sm">
-                                    <div className="mb-2 flex items-center justify-between">
-                                        <span className="text-sm font-medium text-gray-600">
-                                            Players
-                                        </span>
-                                        <Users className="h-4 w-4 text-gray-400" />
-                                    </div>
-                                    <div className="text-2xl font-bold text-gray-900">
-                                        {registeredPlayers}/
-                                        {game.allocated_slots}
-                                    </div>
-                                    <div className="mt-2 h-2 w-full rounded-full bg-gray-200">
-                                        <div
-                                            className="h-2 rounded-full bg-blue-600 transition-all"
-                                            style={{
-                                                width: `${registrationProgress}%`,
-                                            }}
-                                        ></div>
-                                    </div>
-                                </div>
+                                <StatCard
+                                    title="Players"
+                                    value={`${registeredPlayers}/${game.allocated_slots}`}
+                                    icon={<Users className="h-4 w-4" />}
+                                    progress={registrationProgress}
+                                />
 
-                                <div className="rounded-lg border bg-white p-4 shadow-sm">
-                                    <div className="mb-2 flex items-center justify-between">
-                                        <span className="text-sm font-medium text-gray-600">
-                                            Courts
-                                        </span>
-                                        <Trophy className="h-4 w-4 text-gray-400" />
-                                    </div>
-                                    <div className="text-2xl font-bold text-gray-900">
-                                        {game.num_of_courts}
-                                    </div>
-                                    <p className="mt-1 text-xs text-gray-500">
-                                        Available courts
-                                    </p>
-                                </div>
+                                <StatCard
+                                    title="Courts"
+                                    value={game.num_of_courts}
+                                    subtitle="Available courts"
+                                    icon={<Trophy className="h-4 w-4" />}
+                                />
 
-                                <div className="rounded-lg border bg-white p-4 shadow-sm">
-                                    <div className="mb-2 flex items-center justify-between">
-                                        <span className="text-sm font-medium text-gray-600">
-                                            Available Slots
-                                        </span>
-                                        <Clock className="h-4 w-4 text-gray-400" />
-                                    </div>
-                                    <div className="text-2xl font-bold text-gray-900">
-                                        {game.available_slots}
-                                    </div>
-                                    <p className="mt-1 text-xs text-gray-500">
-                                        Spots remaining
-                                    </p>
-                                </div>
+                                <StatCard
+                                    title="Available Slots"
+                                    value={game.available_slots}
+                                    subtitle=" Spots remaining"
+                                    icon={<Clock className="h-4 w-4" />}
+                                />
                             </div>
-
-                            {/* Location & Details */}
-                            {/* <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-                                <div className="rounded-lg border bg-white shadow-sm">
-                                    <div className="border-b p-4">
-                                        <h3 className="flex items-center gap-2 text-lg font-semibold text-gray-900">
-                                            <MapPin className="h-5 w-5" />
-                                            Location
-                                        </h3>
-                                    </div>
-                                    <div className="p-4">
-                                        <div className="space-y-2">
-                                            <div>
-                                                <p className="text-lg font-semibold text-gray-900">
-                                                    {game.club.name}
-                                                </p>
-                                                <p className="text-gray-600">
-                                                    {game.location.name}
-                                                </p>
-                                            </div>
-                                            <p className="text-sm text-gray-500">
-                                                {game.location.address}
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div> */}
-
-                            <div className="rounded-lg border bg-white shadow-sm">
-                                <div className="border-b p-4">
-                                    <h3 className="text-lg font-semibold text-gray-900">
-                                        Game Details
-                                    </h3>
-                                </div>
-                                <div className="p-4">
-                                    <p className="text-gray-700">
-                                        {game.details ||
-                                            'No additional details provided'}
+                            <InfoCard title="Game Details">
+                                <p className="text-gray-700">
+                                    {game.details ||
+                                        'No additional details provided'}
+                                </p>
+                                <div className="mt-4 border-t pt-4">
+                                    <p className="text-sm text-gray-500">
+                                        <span className="font-semibold">
+                                            Game Key:
+                                        </span>{' '}
+                                        {game.unique_key}
                                     </p>
-                                    <div className="mt-4 border-t pt-4">
-                                        <p className="text-sm text-gray-500">
-                                            <span className="font-semibold">
-                                                Game Key:
-                                            </span>{' '}
-                                            {game.unique_key}
-                                        </p>
-                                    </div>
                                 </div>
-                            </div>
+                            </InfoCard>
                         </div>
 
                         {/* Players Table */}
@@ -199,44 +131,37 @@ export default function GameShow({ game }: Props) {
                                     registered for this game
                                 </p>
                             </div>
+
+                            {/* Players List                   */}
+
                             <div className="p-4">
-                                <div className="overflow-x-auto">
-                                    <table className="w-full">
-                                        <thead>
-                                            <tr className="border-b bg-gray-50">
-                                                <th className="px-4 py-3 text-left text-sm font-medium text-gray-700">
-                                                    #
-                                                </th>
-                                                <th className="px-4 py-3 text-left text-sm font-medium text-gray-700">
-                                                    Name
-                                                </th>
-                                                <th className="px-4 py-3 text-left text-sm font-medium text-gray-700">
-                                                    Email
-                                                </th>
-                                            </tr>
-                                        </thead>
-                                        <tbody className="bg-white">
-                                            {game.players &&
-                                                game.players.map(
-                                                    (player, index) => (
-                                                        <tr
-                                                            key={player.uuid}
-                                                            className="border-b transition-colors hover:bg-gray-50"
-                                                        >
-                                                            <td className="px-4 py-3 font-medium text-gray-900">
-                                                                {index + 1}
-                                                            </td>
-                                                            <td className="px-4 py-3 font-medium text-gray-900">
-                                                                {player.name}
-                                                            </td>
-                                                            <td className="px-4 py-3 text-gray-600">
-                                                                {player.email}
-                                                            </td>
-                                                        </tr>
-                                                    ),
-                                                )}
-                                        </tbody>
-                                    </table>
+                                <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
+                                    {game.players &&
+                                        game.players.map((player, index) => (
+                                            <div
+                                                key={player.uuid}
+                                                className="rounded-lg border bg-slate-50 p-3 transition"
+                                            >
+                                                <div className="flex items-center justify-between">
+                                                    {/* Left section: # + Name */}
+                                                    <div className="flex items-center gap-3">
+                                                        <span className="text-xs font-medium text-gray-400">
+                                                            #{index + 1}
+                                                        </span>
+                                                        <h3 className="text-sm font-semibold text-gray-900">
+                                                            {player.name}
+                                                        </h3>
+                                                    </div>
+
+                                                    {/* Action buttons */}
+                                                    <div className="flex gap-2">
+                                                        <button className="rounded-md px-1 py-1 text-xs text-red-400 hover:cursor-pointer hover:bg-red-100">
+                                                            <TrashIcon className="h-4 w-4" />
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        ))}
                                 </div>
                             </div>
                         </div>

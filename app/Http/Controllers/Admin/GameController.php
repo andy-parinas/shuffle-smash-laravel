@@ -75,7 +75,8 @@ class GameController extends Controller
     {
         $user = $this->getAuthenticatedUser($request);
 
-        $game = Game::where('unique_key', $uniqueKey)->firstOrFail();
+        $game = Game::with('players')
+            ->where('unique_key', $uniqueKey)->firstOrFail();
 
 
         return Inertia::render('admin/games/game-show', [
