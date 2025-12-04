@@ -128,8 +128,8 @@ export interface SharedProps {
 }
 
 export interface GameFormData {
-    clubUuid: string;
-    location: number;
     schedule: string;
-    slots: string;
+    allocated_slots: string;
+    num_of_courts: number;
+    description: string;
 }

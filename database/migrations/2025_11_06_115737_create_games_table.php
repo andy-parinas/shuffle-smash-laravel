@@ -19,7 +19,7 @@ return new class extends Migration
             $table->integer('status');
             $table->unsignedInteger('allocated_slots');
             $table->unsignedInteger('available_slots');
-            $table->unsignedInteger('courts');
+            $table->unsignedInteger('num_of_courts');
             $table->string('unique_key')->unique();
             $table->text('details')->nullable();
 

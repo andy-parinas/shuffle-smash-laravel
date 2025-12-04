@@ -26,7 +26,7 @@ class GameFactory extends Factory
             'status' => $this->faker->numberBetween(0, 2),
             'allocated_slots' => $allocatedSlots,
             'available_slots' => $availableSlots,
-            'courts' => 4,
+            'num_of_courts' => 4,
             'unique_key' => Str::random(16),
             'details' => $this->faker->paragraph()
         ];
