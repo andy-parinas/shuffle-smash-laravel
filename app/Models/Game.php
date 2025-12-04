@@ -17,11 +17,12 @@ class Game extends Model
     use HasFactory;
 
     protected $fillable = [
-        'location_id',
         'schedule',
+        'allocated_slots',
         'available_slots',
         'status',
-        'unique_key'
+        'unique_key',
+        'num_of_courts'
     ];
 
     /**

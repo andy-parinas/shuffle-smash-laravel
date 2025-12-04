@@ -23,9 +23,8 @@ class CreateGameRequest extends FormRequest
     {
         return [
             'schedule' => 'required|date|after:now',
-            'clubUuid' => 'required|exists:clubs,uuid',
-            'location' => 'required|exists:locations,id',
-            'slots' => 'required|int|min:4|max:500'
+            'allocated_slots' => 'required|int|min:4|max:100',
+            'num_of_courts' => 'required|int|min:1|max:20'
         ];
     }
 
@@ -40,14 +39,14 @@ class CreateGameRequest extends FormRequest
             'schedule.required' => 'Please pick a date and time for the game.',
             'schedule.date' => 'The schedule must be a valid date and time.',
             'schedule.after' => 'The schedule must be later than the current date and time.',
-            'clubUuid.required' => 'Please choose a club for this game.',
-            'clubUuid.exists' => 'The selected club could not be found.',
-            'location.required' => 'Please select where the game will be played.',
-            'location.exists' => 'The selected location is not available.',
-            'slots.required' => 'Please enter the number of available slots.',
-            'slots.int' => 'Slots must be a whole number.',
-            'slots.min' => 'There must be at least 4 slots per game.',
-            'slots.max' => 'Slots cannot exceed 500 for a single game.'
+            'allocated_slots.required' => 'Please enter the number of available slots.',
+            'allocated_slots.int' => 'Slots must be a whole number.',
+            'allocated_slots.min' => 'There must be at least 4 slots per game.',
+            'allocated_slots.max' => 'Slots cannot exceed 100 for a single game.',
+            'num_of_courts.required' => 'Please enter the number of courts.',
+            'num_of_courts.int' => 'Courts must be a whole number.',
+            'num_of_courts.min' => 'There must be at least 1 court.',
+            'num_of_courts.max' => 'Courts cannot exceed 20 for a single game.'
         ];
     }
 }

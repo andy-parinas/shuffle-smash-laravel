@@ -23,7 +23,7 @@ class GameController extends Controller
     {
 
         $games = Game::query()
-            ->orderBy('schedule', 'desc')
+            ->orderBy('created_at', 'desc')
             ->paginate(config()->integer('data.page_size'));
 
         return Inertia::render('admin/games/game-list', [
@@ -56,13 +56,14 @@ class GameController extends Controller
 
             $data = $request->validated();
 
-            $club = $user->clubs()->where('uuid', $data['clubUuid'])->firstOrFail();
-
-            $club->games()->create([
-                'location_id' => $data['location'],
+            Game::create([
                 'schedule' => Carbon::parse($data['schedule']),
-                'available_slots' => $data['slots'],
+                'allocated_slots' => $data['allocated_slots'],
+                'available_slots' => $data['allocated_slots'],
+                'num_of_courts' => $data['num_of_courts'],
+                'status' => GameStatus::Scheduled
             ]);
+
 
             return redirect()->route('admin.games.index');
     }

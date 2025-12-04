@@ -129,7 +129,7 @@ export interface SharedProps {
 
 export interface GameFormData {
     schedule: string;
-    allocated_slots: string;
+    allocated_slots: number;
     num_of_courts: number;
     description: string;
 }

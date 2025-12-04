@@ -19,7 +19,7 @@ const breadcrumbs: BreadcrumbItem[] = [
 export default function GameCreate() {
     const form = useForm<GameFormData>({
         schedule: '',
-        allocated_slots: '',
+        allocated_slots: 4,
         num_of_courts: 4,
         description: '',
     });

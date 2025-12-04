@@ -51,7 +51,10 @@ export default function GameForm({ form }: Props) {
                                 value={data.allocated_slots}
                                 min={4}
                                 onChange={(e) => {
-                                    setData('allocated_slots', e.target.value);
+                                    setData(
+                                        'allocated_slots',
+                                        Number(e.target.value),
+                                    );
                                     clearErrors('allocated_slots');
                                 }}
                             />
