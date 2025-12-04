@@ -42,16 +42,23 @@ export interface User {
     [key: string]: unknown; // This allows for additional properties...
 }
 
+export interface Player {
+    uuid: string;
+    name: string;
+    email?: string;
+    phone?: string;
+}
+
 export interface Game {
     id: number;
-    location: string;
     schedule: string;
-    status: number;
+    status: string;
     available_slots: number;
+    allocated_slots: number;
     unique_key: string;
-    club_id: number;
-    created_at: string;
-    updated_at: string;
+    num_of_courts: number;
+    details: string;
+    players?: Player[];
 }
 
 export interface Club {
