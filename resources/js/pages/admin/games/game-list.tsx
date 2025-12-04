@@ -34,7 +34,7 @@ export default function GameList({
     return (
         <AdminLayout breadcrumbs={breadcrumbs} title="Games">
             <div className="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
-                <GameHeader title="Game Listing For club: " />
+                <GameHeader title="Game Listing" />
                 <DataTable columns={columns} data={data} />
                 <div className="flex items-center justify-between">
                     <Button asChild variant="outline" size="sm">

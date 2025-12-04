@@ -15,7 +15,15 @@ export const columns: ColumnDef<Game>[] = [
         header: 'Status',
     },
     {
+        accessorKey: 'allocated_slots',
+        header: 'Allocated Slots',
+    },
+    {
         accessorKey: 'available_slots',
         header: 'Available Slots',
+    },
+    {
+        accessorKey: 'courts',
+        header: 'Number of Courts',
     },
 ];

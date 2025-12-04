@@ -42,9 +42,11 @@ class DatabaseSeeder extends Seeder
         Game::factory(15)
             ->create()
             ->each(function (Game $game) use ($players) {
-                // Attach random players to each game
+
+                $numberOfPlayers = $game->allocated_slots - $game->available_slots;
+
                 $game->players()->attach(
-                    $players->random(rand(2, 4))->pluck('id')->toArray()
+                    $players->take($numberOfPlayers)->pluck('id')->toArray()
                 );
             });
 

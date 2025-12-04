@@ -17,9 +17,12 @@ return new class extends Migration
             $table->id();
             $table->dateTime('schedule');
             $table->integer('status');
-            $table->integer('available_slots');
+            $table->unsignedInteger('allocated_slots');
+            $table->unsignedInteger('available_slots');
+            $table->unsignedInteger('courts');
             $table->string('unique_key')->unique();
-            $table->text('details');
+            $table->text('details')->nullable();
+
             $table->timestamps();
         });
     }

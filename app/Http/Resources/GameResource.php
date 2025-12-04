@@ -22,7 +22,9 @@ class GameResource extends JsonResource
                 ? $this->status->name
                 : GameStatus::from((int) $this->status)->name,
             'schedule'        => $this->schedule,
+            'allocated_slots' => $this->allocated_slots,
             'available_slots' => $this->available_slots,
+            'courts' => $this->courts,
             'unique_key'      => $this->unique_key,
         ];
     }
