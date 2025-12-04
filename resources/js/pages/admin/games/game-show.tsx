@@ -3,8 +3,9 @@ import AppLayout from '@/layouts/app-layout';
 import admin from '@/routes/admin';
 import { BreadcrumbItem, Game } from '@/types';
 import { Head } from '@inertiajs/react';
-import { Calendar, Clock, TrashIcon, Trophy, Users } from 'lucide-react';
+import { Calendar, Clock, Trophy, Users } from 'lucide-react';
 import InfoCard from './components/info-card';
+import PlayerManagement from './components/player-management';
 import StatCard from './components/stat-card';
 
 interface Props {
@@ -118,53 +119,7 @@ export default function GameShow({ game }: Props) {
                         </div>
 
                         {/* Players Table */}
-                        <div className="rounded-lg border bg-white shadow-sm">
-                            <div className="border-b p-4">
-                                <h3 className="text-lg font-semibold text-gray-900">
-                                    Registered Players
-                                </h3>
-                                <p className="mt-1 text-sm text-gray-500">
-                                    {game.players && game.players.length} player
-                                    {game.players && game.players.length !== 1
-                                        ? 's'
-                                        : ''}{' '}
-                                    registered for this game
-                                </p>
-                            </div>
-
-                            {/* Players List                   */}
-
-                            <div className="p-4">
-                                <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
-                                    {game.players &&
-                                        game.players.map((player, index) => (
-                                            <div
-                                                key={player.uuid}
-                                                className="rounded-lg border bg-slate-50 p-3 transition"
-                                            >
-                                                <div className="flex items-center justify-between">
-                                                    {/* Left section: # + Name */}
-                                                    <div className="flex items-center gap-3">
-                                                        <span className="text-xs font-medium text-gray-400">
-                                                            #{index + 1}
-                                                        </span>
-                                                        <h3 className="text-sm font-semibold text-gray-900">
-                                                            {player.name}
-                                                        </h3>
-                                                    </div>
-
-                                                    {/* Action buttons */}
-                                                    <div className="flex gap-2">
-                                                        <button className="rounded-md px-1 py-1 text-xs text-red-400 hover:cursor-pointer hover:bg-red-100">
-                                                            <TrashIcon className="h-4 w-4" />
-                                                        </button>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        ))}
-                                </div>
-                            </div>
-                        </div>
+                        <PlayerManagement />
                     </div>
                 </div>
             </div>
