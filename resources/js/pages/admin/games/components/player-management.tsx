@@ -7,18 +7,9 @@ import { useState } from 'react';
 
 export default function PlayerManagement() {
     // Sample data - replace with your actual data
-    const [allPlayers] = useState([
-        { uuid: '1', name: 'John Doe' },
-        { uuid: '2', name: 'Jane Smith' },
-        { uuid: '3', name: 'Mike Johnson' },
-        { uuid: '4', name: 'Sarah Williams' },
-        { uuid: '5', name: 'Tom Brown' },
-    ]);
+    const [allPlayers] = useState<Player[]>([]);
 
-    const [playersInGame, setPlayersInGame] = useState([
-        { uuid: '2', name: 'Jane Smith' },
-        { uuid: '4', name: 'Sarah Williams' },
-    ]);
+    const [playersInGame, setPlayersInGame] = useState<Player[]>([]);
 
     const addPlayerToGame = (player: Player) => {
         if (!playersInGame.find((p) => p.uuid === player.uuid)) {

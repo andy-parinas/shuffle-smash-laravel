@@ -18,9 +18,7 @@ class GameResource extends JsonResource
         return [
             'id'              => $this->id,
             'location'        => new LocationResource($this->whenLoaded('location')),
-            'status'          => $this->status instanceof GameStatus
-                ? $this->status->name
-                : GameStatus::from((int) $this->status)->name,
+            'status'          => $this->status->toLabel(),
             'schedule'        => $this->schedule,
             'allocated_slots' => $this->allocated_slots,
             'available_slots' => $this->available_slots,

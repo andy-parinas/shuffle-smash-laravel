@@ -80,7 +80,7 @@ class GameController extends Controller
 
 
         return Inertia::render('admin/games/game-show', [
-            'game' => $game
+            'game' => GameResource::make($game)
         ]);
 
 
