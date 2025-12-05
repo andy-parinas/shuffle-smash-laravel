@@ -1,4 +1,6 @@
 import ListingPlanel from '@/components/listing-panel';
+import ListingPanelInfo from '@/components/listing-panel-info';
+import ListingPanelItem from '@/components/listing-panel-item';
 import { Player } from '@/types';
 import { Plus, X } from 'lucide-react';
 import { useState } from 'react';
@@ -40,36 +42,17 @@ export default function PlayerManagement() {
                 subtitle={`${availablePlayers.length} player  ${availablePlayers.length !== 1 ? 's' : ''} available`}
             >
                 {availablePlayers.length === 0 ? (
-                    <div className="rounded-lg border-2 border-dashed border-gray-200 p-8 text-center">
-                        <p className="text-sm text-gray-500">
-                            All players have been added to the game.
-                        </p>
-                    </div>
+                    <ListingPanelInfo title="All players have been added to the game." />
                 ) : (
                     <div className="grid grid-cols-1 gap-2">
                         {availablePlayers.map((player, index) => (
-                            <div
-                                key={player.uuid}
-                                className="rounded-lg border bg-slate-50 p-3 transition"
-                            >
-                                <div className="flex items-center justify-between">
-                                    <div className="flex items-center gap-3">
-                                        <span className="text-xs font-medium text-gray-400">
-                                            #{index + 1}
-                                        </span>
-                                        <h3 className="text-sm font-semibold text-gray-900">
-                                            {player.name}
-                                        </h3>
-                                    </div>
-
-                                    <button
-                                        onClick={() => addPlayerToGame(player)}
-                                        className="rounded-md px-2 py-1 text-xs text-green-600 transition hover:cursor-pointer hover:bg-green-100"
-                                    >
-                                        <Plus className="h-4 w-4" />
-                                    </button>
-                                </div>
-                            </div>
+                            <ListingPanelItem
+                                label={player.name}
+                                index={index}
+                                onButtonClicked={() => addPlayerToGame(player)}
+                                icon={<Plus className="h-4 w-4" />}
+                                variant="success"
+                            />
                         ))}
                     </div>
                 )}
@@ -80,39 +63,19 @@ export default function PlayerManagement() {
                 subtitle={`${playersInGame.length} player ${playersInGame.length !== 1 ? 's' : ''} registered for  this game`}
             >
                 {playersInGame.length === 0 ? (
-                    <div className="rounded-lg border-2 border-dashed border-gray-200 p-8 text-center">
-                        <p className="text-sm text-gray-500">
-                            No players added yet. Add players from the left
-                            panel.
-                        </p>
-                    </div>
+                    <ListingPanelInfo title="No players added yet. Add players from the left panel." />
                 ) : (
                     <div className="grid grid-cols-1 gap-2">
                         {playersInGame.map((player, index) => (
-                            <div
-                                key={player.uuid}
-                                className="rounded-lg border bg-blue-50 p-3 transition"
-                            >
-                                <div className="flex items-center justify-between">
-                                    <div className="flex items-center gap-3">
-                                        <span className="text-xs font-medium text-gray-400">
-                                            #{index + 1}
-                                        </span>
-                                        <h3 className="text-sm font-semibold text-gray-900">
-                                            {player.name}
-                                        </h3>
-                                    </div>
-
-                                    <button
-                                        onClick={() =>
-                                            removePlayerFromGame(player.uuid)
-                                        }
-                                        className="rounded-md px-2 py-1 text-xs text-red-600 transition hover:cursor-pointer hover:bg-red-100"
-                                    >
-                                        <X className="h-4 w-4" />
-                                    </button>
-                                </div>
-                            </div>
+                            <ListingPanelItem
+                                label={player.name}
+                                index={index}
+                                icon={<X className="h-4 w-4" />}
+                                onButtonClicked={() =>
+                                    removePlayerFromGame(player.uuid)
+                                }
+                                variant="danger"
+                            />
                         ))}
                     </div>
                 )}
