@@ -1,7 +1,7 @@
 import { Badge } from '@/components/ui/badge';
 import AppLayout from '@/layouts/app-layout';
 import admin from '@/routes/admin';
-import { BreadcrumbItem, Game } from '@/types';
+import { BreadcrumbItem, Game, Player } from '@/types';
 import { Head } from '@inertiajs/react';
 import { Calendar, Clock, Trophy, Users } from 'lucide-react';
 import InfoCard from './components/info-card';
@@ -10,6 +10,7 @@ import StatCard from './components/stat-card';
 
 interface Props {
     game: Game;
+    allPlayers: Player[];
 }
 
 const getStatusColor = (status: string) => {
@@ -27,13 +28,15 @@ const getStatusColor = (status: string) => {
     }
 };
 
-export default function GameShow({ game }: Props) {
+export default function GameShow({ game, allPlayers }: Props) {
     const breadcrumbs: BreadcrumbItem[] = [
         {
             title: 'Games',
             href: admin.games.index.url(),
         },
     ];
+
+    console.log('Game >>>', game, allPlayers);
 
     const registeredPlayers = game.allocated_slots - game.available_slots;
     const registrationProgress =
@@ -119,7 +122,10 @@ export default function GameShow({ game }: Props) {
                         </div>
 
                         {/* Players Table */}
-                        <PlayerManagement />
+                        <PlayerManagement
+                            gamePlayers={game.players ?? []}
+                            unAssignedPlayers={allPlayers}
+                        />
                     </div>
                 </div>
             </div>

@@ -5,11 +5,19 @@ import { Player } from '@/types';
 import { Plus, X } from 'lucide-react';
 import { useState } from 'react';
 
-export default function PlayerManagement() {
-    // Sample data - replace with your actual data
-    const [allPlayers] = useState<Player[]>([]);
+interface Props {
+    gamePlayers: Player[];
+    unAssignedPlayers: Player[];
+}
 
-    const [playersInGame, setPlayersInGame] = useState<Player[]>([]);
+export default function PlayerManagement({
+    unAssignedPlayers,
+    gamePlayers,
+}: Props) {
+    // Sample data - replace with your actual data
+    const [allPlayers, setAllPlayers] = useState<Player[]>(unAssignedPlayers);
+
+    const [playersInGame, setPlayersInGame] = useState<Player[]>(gamePlayers);
 
     const addPlayerToGame = (player: Player) => {
         if (!playersInGame.find((p) => p.uuid === player.uuid)) {

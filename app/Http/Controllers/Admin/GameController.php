@@ -6,8 +6,10 @@ use App\Enums\GameStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\CreateGameRequest;
 use App\Http\Resources\GameResource;
+use App\Http\Resources\PlayerResource;
 use App\Models\Club;
 use App\Models\Game;
+use App\Models\Player;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
@@ -79,8 +81,13 @@ class GameController extends Controller
             ->where('unique_key', $uniqueKey)->firstOrFail();
 
 
+        $gamePlayerIds = $game->players->pluck('id')->toArray();
+
+        $players = Player::whereNotIn('id', $gamePlayerIds)->get();
+
         return Inertia::render('admin/games/game-show', [
-            'game' => GameResource::make($game)
+            'game' => GameResource::make($game),
+            'allPlayers' => PlayerResource::collection($players)
         ]);
 
 

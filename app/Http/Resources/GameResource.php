@@ -17,7 +17,6 @@ class GameResource extends JsonResource
     {
         return [
             'id'              => $this->id,
-            'location'        => new LocationResource($this->whenLoaded('location')),
             'status'          => $this->status->toLabel(),
             'schedule'        => $this->schedule,
             'allocated_slots' => $this->allocated_slots,
@@ -25,7 +24,7 @@ class GameResource extends JsonResource
             'num_of_courts' => $this->num_of_courts,
             'unique_key'      => $this->unique_key,
             'details' => $this->details,
-            'players' => $this->whenLoaded('players')
+            'players' => PlayerResource::collection($this->whenLoaded('players'))
         ];
     }
 }
