@@ -23,6 +23,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('admin/games', [GameController::class, 'store'])->name('admin.games.store');
     Route::get('admin/games/create', [GameController::class, 'create'])->name('admin.games.create');
     Route::get('admin/games/{uniqueKey}', [GameController::class, 'show'])->name('admin.games.show');
+    Route::get('admin/games/{uniqueKey}/players', [GameController::class, 'players'])->name('admin.games.players.get');
+    Route::post('admin/games/{uniqueKey}/players', [GameController::class, 'addPlayer'])->name('admin.games.players.add');
+    Route::delete('admin/games/{uniqueKey}/players/{uuid}', [GameController::class, 'removePlayer'])->name('admin.games.players.remove');
 
     Route::post('/session/club', [SessionController::class, 'clubStore'])
         ->name('session.club.store');

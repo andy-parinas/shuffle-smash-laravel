@@ -11,6 +11,7 @@ use App\Models\Club;
 use App\Models\Game;
 use App\Models\Player;
 use Carbon\Carbon;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Str;
@@ -75,8 +76,6 @@ class GameController extends Controller
      */
     public function show(Request $request, string $uniqueKey)
     {
-        $user = $this->getAuthenticatedUser($request);
-
         $game = Game::with('players')
             ->where('unique_key', $uniqueKey)->firstOrFail();
 
@@ -115,5 +114,51 @@ class GameController extends Controller
     public function destroy(Game $game)
     {
         //
+    }
+
+    public function players(Request $request, string $uniqueKey) : JsonResponse
+    {
+        $game = Game::with('players')
+            ->where('unique_key', $uniqueKey)->firstOrFail();
+
+
+        $gamePlayerIds = $game->players->pluck('id')->toArray();
+
+        $players = Player::whereNotIn('id', $gamePlayerIds)->get();
+
+        return response()->json( [
+            'gamePlayers' => PlayerResource::collection($game->players),
+            'allPlayers' => PlayerResource::collection($players)
+        ], 200);
+    }
+
+    public function addPlayer(Request $request, string $uniqueKey)
+    {
+        $validated = $request->validate([
+            'uuid' => ['required', 'string']
+        ]);
+
+        $game = Game::where('unique_key', $uniqueKey)->firstOrFail();
+
+        $player = Player::where('uuid', $validated['uuid'])->firstOrFail(['id']);
+
+        $game->players()->attach($player->id);
+
+        return response()->json([
+            'player' => PlayerResource::make($player)
+        ], 200);
+
+    }
+
+    public function removePlayer(Request $request, string $uniqueKey, string $uuid)
+    {
+        $game = Game::where('unique_key', $uniqueKey)->firstOrFail();
+
+        $player = Player::where('uuid', $uuid)->firstOrFail();
+
+        $game->players()->detach($player->id);
+
+        return response()->json([], 204);
+
     }
 }

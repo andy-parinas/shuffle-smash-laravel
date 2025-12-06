@@ -3,6 +3,7 @@ import AppLayout from '@/layouts/app-layout';
 import admin from '@/routes/admin';
 import { BreadcrumbItem, Game, Player } from '@/types';
 import { Head } from '@inertiajs/react';
+import axios from 'axios';
 import { Calendar, Clock, Trophy, Users } from 'lucide-react';
 import InfoCard from './components/info-card';
 import PlayerManagement from './components/player-management';
@@ -46,6 +47,38 @@ export default function GameShow({ game, allPlayers }: Props) {
         // TODO: Implement Inertia post request
         // router.post(`/games/${game.id}/start`)
         alert('Start game functionality - integrate with Inertia');
+    };
+
+    const handleRemovePlayer = async (uuid: string, callback: () => void) => {
+        try {
+            const response = await axios.delete(
+                admin.games.players.remove({
+                    uniqueKey: game.unique_key,
+                    uuid: uuid,
+                }).url,
+            );
+
+            callback();
+
+            console.log(response);
+        } catch (err) {
+            console.error(err);
+        }
+    };
+
+    const handleAddPlayer = async (uuid: string, callback: () => void) => {
+        try {
+            await axios.post(
+                admin.games.players.add({ uniqueKey: game.unique_key }).url,
+                {
+                    uuid: uuid,
+                },
+            );
+
+            callback();
+        } catch (error) {
+            console.error(error);
+        }
     };
 
     return (
@@ -125,6 +158,8 @@ export default function GameShow({ game, allPlayers }: Props) {
                         <PlayerManagement
                             gamePlayers={game.players ?? []}
                             unAssignedPlayers={allPlayers}
+                            onRemovePlayer={handleRemovePlayer}
+                            onAddPlayer={handleAddPlayer}
                         />
                     </div>
                 </div>

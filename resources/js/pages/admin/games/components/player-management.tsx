@@ -8,11 +8,15 @@ import { useState } from 'react';
 interface Props {
     gamePlayers: Player[];
     unAssignedPlayers: Player[];
+    onRemovePlayer: (uuid: string, callback: () => void) => void;
+    onAddPlayer: (uuid: string, callback: () => void) => void;
 }
 
 export default function PlayerManagement({
     unAssignedPlayers,
     gamePlayers,
+    onRemovePlayer,
+    onAddPlayer,
 }: Props) {
     // Sample data - replace with your actual data
     const [allPlayers, setAllPlayers] = useState<Player[]>(unAssignedPlayers);
@@ -20,13 +24,20 @@ export default function PlayerManagement({
     const [playersInGame, setPlayersInGame] = useState<Player[]>(gamePlayers);
 
     const addPlayerToGame = (player: Player) => {
-        if (!playersInGame.find((p) => p.uuid === player.uuid)) {
-            setPlayersInGame([...playersInGame, player]);
-        }
+        onAddPlayer(player.uuid, () => {
+            if (!playersInGame.find((p) => p.uuid === player.uuid)) {
+                setPlayersInGame([...playersInGame, player]);
+            }
+        });
     };
 
-    const removePlayerFromGame = (playerUuid: string) => {
-        setPlayersInGame(playersInGame.filter((p) => p.uuid !== playerUuid));
+    const removePlayerFromGame = async (player: Player) => {
+        onRemovePlayer(player.uuid, () => {
+            setPlayersInGame(
+                playersInGame.filter((p) => p.uuid !== player.uuid),
+            );
+            setAllPlayers([...allPlayers, player]);
+        });
     };
 
     // Filter out players that are already in the game
@@ -71,7 +82,7 @@ export default function PlayerManagement({
                                 index={index}
                                 icon={<X className="h-4 w-4" />}
                                 onButtonClicked={() =>
-                                    removePlayerFromGame(player.uuid)
+                                    removePlayerFromGame(player)
                                 }
                                 variant="danger"
                             />
