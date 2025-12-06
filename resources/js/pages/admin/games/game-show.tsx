@@ -5,6 +5,7 @@ import { BreadcrumbItem, Game, Player } from '@/types';
 import { Head } from '@inertiajs/react';
 import axios from 'axios';
 import { Calendar, Clock, Trophy, Users } from 'lucide-react';
+import { useMemo, useState } from 'react';
 import InfoCard from './components/info-card';
 import PlayerManagement from './components/player-management';
 import StatCard from './components/stat-card';
@@ -37,9 +38,15 @@ export default function GameShow({ game, allPlayers }: Props) {
         },
     ];
 
-    console.log('Game >>>', game, allPlayers);
+    const [availableSlots, setAvailableSlots] = useState(game.available_slots);
+    const [allocatedSlots] = useState(game.allocated_slots);
 
-    const registeredPlayers = game.allocated_slots - game.available_slots;
+    // const registeredPlayers = game.allocated_slots - game.available_slots;
+
+    const registeredPlayers = useMemo(() => {
+        return allocatedSlots - availableSlots;
+    }, [allocatedSlots, availableSlots]);
+
     const registrationProgress =
         (registeredPlayers / game.allocated_slots) * 100;
 
@@ -51,7 +58,7 @@ export default function GameShow({ game, allPlayers }: Props) {
 
     const handleRemovePlayer = async (uuid: string, callback: () => void) => {
         try {
-            const response = await axios.delete(
+            await axios.delete(
                 admin.games.players.remove({
                     uniqueKey: game.unique_key,
                     uuid: uuid,
@@ -59,8 +66,7 @@ export default function GameShow({ game, allPlayers }: Props) {
             );
 
             callback();
-
-            console.log(response);
+            setAvailableSlots((prev) => prev + 1);
         } catch (err) {
             console.error(err);
         }
@@ -76,6 +82,7 @@ export default function GameShow({ game, allPlayers }: Props) {
             );
 
             callback();
+            setAvailableSlots((prev) => prev - 1);
         } catch (error) {
             console.error(error);
         }
@@ -119,7 +126,7 @@ export default function GameShow({ game, allPlayers }: Props) {
 
                                 <StatCard
                                     title="Players"
-                                    value={`${registeredPlayers}/${game.allocated_slots}`}
+                                    value={`${registeredPlayers}/${allocatedSlots}`}
                                     icon={<Users className="h-4 w-4" />}
                                     progress={registrationProgress}
                                 />
@@ -133,7 +140,7 @@ export default function GameShow({ game, allPlayers }: Props) {
 
                                 <StatCard
                                     title="Available Slots"
-                                    value={game.available_slots}
+                                    value={availableSlots}
                                     subtitle=" Spots remaining"
                                     icon={<Clock className="h-4 w-4" />}
                                 />

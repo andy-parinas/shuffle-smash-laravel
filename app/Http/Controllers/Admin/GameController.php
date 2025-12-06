@@ -143,6 +143,10 @@ class GameController extends Controller
         $player = Player::where('uuid', $validated['uuid'])->firstOrFail(['id']);
 
         $game->players()->attach($player->id);
+        if($game->available_slots > 0 ){
+            $game->available_slots = $game->available_slots - 1;
+            $game->save();
+        }
 
         return response()->json([
             'player' => PlayerResource::make($player)
@@ -157,6 +161,12 @@ class GameController extends Controller
         $player = Player::where('uuid', $uuid)->firstOrFail();
 
         $game->players()->detach($player->id);
+
+        if($game->available_slots <= $game->allocated_slots ){
+            $game->available_slots = $game->available_slots + 1;
+            $game->save();
+        }
+        $game->save();
 
         return response()->json([], 204);
 
