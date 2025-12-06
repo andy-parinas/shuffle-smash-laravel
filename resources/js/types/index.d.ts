@@ -100,6 +100,7 @@ export interface Paginated<TItem> {
 }
 
 export type PaginatedGames = Paginated<Game>;
+export type PaginatedPlayers = Paginated<Player>;
 
 export interface PageMetaLink {
     url: string | null;

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\GameController;
+use App\Http\Controllers\Admin\PlayerController;
 use App\Http\Controllers\Api\LocationController;
 use App\Http\Controllers\SessionController;
 use App\Http\Middleware\ResolveClubContext;
@@ -19,6 +20,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         return Inertia::render('dashboard');
     })->name('admin.dashboard');
 
+    // GAMES
     Route::get('admin/games', [GameController::class, 'index'])->name('admin.games.index');
     Route::post('admin/games', [GameController::class, 'store'])->name('admin.games.store');
     Route::get('admin/games/create', [GameController::class, 'create'])->name('admin.games.create');
@@ -30,6 +32,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('admin/games/{uniqueKey}/players', [GameController::class, 'players'])->name('admin.games.players.get');
     Route::post('admin/games/{uniqueKey}/players', [GameController::class, 'addPlayer'])->name('admin.games.players.add');
     Route::delete('admin/games/{uniqueKey}/players/{uuid}', [GameController::class, 'removePlayer'])->name('admin.games.players.remove');
+
+
+    // PLAYERS
+    Route::get('admin/players', [PlayerController::class, 'index'])->name('admin.players.index');
 
     //SESSION
     Route::post('/session/club', [SessionController::class, 'clubStore'])
