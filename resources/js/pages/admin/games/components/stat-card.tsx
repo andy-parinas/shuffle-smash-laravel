@@ -1,9 +1,12 @@
+import { ReactElement } from 'react';
+
 interface StatCardProps {
     title: string;
     value: string | number;
     icon: React.ReactNode;
     subtitle?: string;
     progress?: number;
+    actionElement?: ReactElement;
 }
 
 export default function StatCard({
@@ -12,6 +15,7 @@ export default function StatCard({
     icon,
     subtitle,
     progress,
+    actionElement,
 }: StatCardProps) {
     return (
         <div className="rounded-lg border bg-white p-4 shadow-sm">
@@ -30,8 +34,11 @@ export default function StatCard({
                     ></div>
                 </div>
             )}
-            {subtitle && (
-                <p className="mt-1 text-xs text-gray-500">{subtitle}</p>
+            {(subtitle || actionElement) && (
+                <div className="flex items-center justify-between">
+                    <p className="mt-1 text-xs text-gray-500">{subtitle}</p>
+                    <div>{actionElement}</div>
+                </div>
             )}
         </div>
     );

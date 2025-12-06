@@ -6,6 +6,7 @@ import { Head } from '@inertiajs/react';
 import axios from 'axios';
 import { Calendar, Clock, Trophy, Users } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import IncrementButton from './components/increment-button';
 import InfoCard from './components/info-card';
 import PlayerManagement from './components/player-management';
 import StatCard from './components/stat-card';
@@ -39,7 +40,8 @@ export default function GameShow({ game, allPlayers }: Props) {
     ];
 
     const [availableSlots, setAvailableSlots] = useState(game.available_slots);
-    const [allocatedSlots] = useState(game.allocated_slots);
+    const [allocatedSlots, setAllocatedSlots] = useState(game.allocated_slots);
+    const [numberOfCourts, setNumberOfCourts] = useState(game.num_of_courts);
 
     // const registeredPlayers = game.allocated_slots - game.available_slots;
 
@@ -47,8 +49,7 @@ export default function GameShow({ game, allPlayers }: Props) {
         return allocatedSlots - availableSlots;
     }, [allocatedSlots, availableSlots]);
 
-    const registrationProgress =
-        (registeredPlayers / game.allocated_slots) * 100;
+    const registrationProgress = (registeredPlayers / allocatedSlots) * 100;
 
     const handleStartGame = () => {
         // TODO: Implement Inertia post request
@@ -83,6 +84,35 @@ export default function GameShow({ game, allPlayers }: Props) {
 
             callback();
             setAvailableSlots((prev) => prev - 1);
+        } catch (error) {
+            console.error(error);
+        }
+    };
+
+    const handleCourtAdjust = async (amount: number) => {
+        try {
+            const response = await axios.post<{ game: Game }>(
+                admin.games.courts.url({ uniqueKey: game.unique_key }),
+                {
+                    amount: amount,
+                },
+            );
+            setNumberOfCourts(response.data.game.num_of_courts);
+        } catch (error) {
+            console.error(error);
+        }
+    };
+
+    const handleSlotAdjust = async (amount: number) => {
+        try {
+            const response = await axios.post<{ game: Game }>(
+                admin.games.slots.url({ uniqueKey: game.unique_key }),
+                {
+                    amount: amount,
+                },
+            );
+            setAllocatedSlots(response.data.game.allocated_slots);
+            setAvailableSlots(response.data.game.available_slots);
         } catch (error) {
             console.error(error);
         }
@@ -133,9 +163,25 @@ export default function GameShow({ game, allPlayers }: Props) {
 
                                 <StatCard
                                     title="Courts"
-                                    value={game.num_of_courts}
+                                    value={numberOfCourts}
                                     subtitle="Available courts"
                                     icon={<Trophy className="h-4 w-4" />}
+                                    actionElement={
+                                        <div className="flex items-center gap-2">
+                                            <IncrementButton
+                                                onClick={() =>
+                                                    handleCourtAdjust(-1)
+                                                }
+                                                variant="decrement"
+                                            />
+                                            <IncrementButton
+                                                onClick={() =>
+                                                    handleCourtAdjust(1)
+                                                }
+                                                variant="increment"
+                                            />
+                                        </div>
+                                    }
                                 />
 
                                 <StatCard
@@ -143,6 +189,22 @@ export default function GameShow({ game, allPlayers }: Props) {
                                     value={availableSlots}
                                     subtitle=" Spots remaining"
                                     icon={<Clock className="h-4 w-4" />}
+                                    actionElement={
+                                        <div className="flex items-center gap-2">
+                                            <IncrementButton
+                                                onClick={() =>
+                                                    handleSlotAdjust(-1)
+                                                }
+                                                variant="decrement"
+                                            />
+                                            <IncrementButton
+                                                onClick={() =>
+                                                    handleSlotAdjust(1)
+                                                }
+                                                variant="increment"
+                                            />
+                                        </div>
+                                    }
                                 />
                             </div>
                             <InfoCard title="Game Details">

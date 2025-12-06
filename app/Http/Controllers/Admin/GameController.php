@@ -171,4 +171,43 @@ class GameController extends Controller
         return response()->json([], 204);
 
     }
+
+    public function slots(Request $request, string $uniqueKey)
+    {
+        $request->validate([
+            'amount' => ['required', 'integer']
+        ]);
+
+        $game = Game::where('unique_key', $uniqueKey)->firstOrFail();
+
+        $game->allocated_slots = $game->allocated_slots + $request->integer('amount');
+        $game->available_slots = $game->available_slots + $request->integer('amount');
+
+        $game->save();
+
+        return response()->json([
+            'game' => GameResource::make($game)
+        ], 200);
+
+    }
+
+
+    public function courts(Request $request, string $uniqueKey)
+    {
+        $request->validate([
+            'amount' => ['required', 'integer']
+        ]);
+
+        $game = Game::where('unique_key', $uniqueKey)->firstOrFail();
+
+        $game->num_of_courts = $game->num_of_courts + $request->integer('amount');
+
+        $game->save();
+
+        return response()->json([
+            'game' => GameResource::make($game)
+        ], 200);
+
+
+    }
 }
