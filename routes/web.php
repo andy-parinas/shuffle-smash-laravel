@@ -36,6 +36,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // PLAYERS
     Route::get('admin/players', [PlayerController::class, 'index'])->name('admin.players.index');
+    Route::get('admin/players/create', [PlayerController::class, 'create'])->name('admin.players.create');
 
     //SESSION
     Route::post('/session/club', [SessionController::class, 'clubStore'])

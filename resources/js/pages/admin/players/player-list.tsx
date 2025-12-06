@@ -1,7 +1,7 @@
 import { Button } from '@/components/ui/button';
 import admin from '@/routes/admin';
 import { BreadcrumbItem, PaginatedPlayers } from '@/types';
-import { Link } from '@inertiajs/react';
+import { Link, router } from '@inertiajs/react';
 import AdminLayout from '../admin-layout';
 import { columns } from './tables/columns';
 import DataTable from './tables/data-table';
@@ -22,7 +22,13 @@ export default function PlayerList({
     const { data, meta } = players;
     console.log(players);
 
-    const handlePageChange = () => {};
+    const handlePageChange = (page: number) => {
+        router.get(
+            admin.players.index(),
+            { page },
+            { preserveState: true, preserveScroll: true },
+        );
+    };
 
     return (
         <AdminLayout breadcrumbs={breadcrumbs} title="Players">
@@ -33,7 +39,7 @@ export default function PlayerList({
                 <DataTable columns={columns} data={data} />
                 <div className="flex items-center justify-between">
                     <Button asChild variant="outline" size="sm">
-                        <Link href={admin.games.create()}>Create Player</Link>
+                        <Link href={admin.players.create()}>Create Player</Link>
                     </Button>
                     <Pagination onPageChange={handlePageChange} meta={meta} />
                 </div>

@@ -31,73 +31,71 @@ export default function GameForm({ form }: Props) {
     return (
         <form onSubmit={handleFormSubmit}>
             <FieldSet>
-                <FieldSet>
-                    <FieldGroup>
-                        <DateTimePicker
-                            onDateChanged={handleScheduleChange}
-                            error={errors.schedule}
+                <FieldGroup>
+                    <DateTimePicker
+                        onDateChanged={handleScheduleChange}
+                        error={errors.schedule}
+                    />
+                </FieldGroup>
+                <FieldGroup>
+                    <Field className="flex flex-col gap-3">
+                        <FieldLabel htmlFor="number-of-slots">
+                            Number of Player Slots
+                        </FieldLabel>
+                        <Input
+                            type="number"
+                            id="slots"
+                            placeholder="Number of slots"
+                            className="w-full rounded-md border border-input bg-background px-2 py-1 shadow-xs hover:bg-accent hover:text-accent-foreground focus:border-gray-300 focus:ring-1 focus:ring-gray-200 focus:outline-none dark:focus:border-gray-600 dark:focus:ring-gray-600"
+                            value={data.allocated_slots}
+                            min={4}
+                            onChange={(e) => {
+                                setData(
+                                    'allocated_slots',
+                                    Number(e.target.value),
+                                );
+                                clearErrors('allocated_slots');
+                            }}
                         />
-                    </FieldGroup>
-                    <FieldGroup>
-                        <Field className="flex flex-col gap-3">
-                            <FieldLabel htmlFor="number-of-slots">
-                                Number of Player Slots
-                            </FieldLabel>
-                            <Input
-                                type="number"
-                                id="slots"
-                                placeholder="Number of slots"
-                                className="w-full rounded-md border border-input bg-background px-2 py-1 shadow-xs hover:bg-accent hover:text-accent-foreground focus:border-gray-300 focus:ring-1 focus:ring-gray-200 focus:outline-none dark:focus:border-gray-600 dark:focus:ring-gray-600"
-                                value={data.allocated_slots}
-                                min={4}
-                                onChange={(e) => {
-                                    setData(
-                                        'allocated_slots',
-                                        Number(e.target.value),
-                                    );
-                                    clearErrors('allocated_slots');
-                                }}
-                            />
-                            <InputError message={errors.allocated_slots} />
-                        </Field>
-                    </FieldGroup>
-                    <FieldGroup>
-                        <Field className="flex flex-col gap-3">
-                            <FieldLabel htmlFor="number-of-courts">
-                                Number of Courts
-                            </FieldLabel>
-                            <Input
-                                type="number"
-                                id="courts"
-                                placeholder="Number courts"
-                                className="w-full rounded-md border border-input bg-background px-2 py-1 shadow-xs hover:bg-accent hover:text-accent-foreground focus:border-gray-300 focus:ring-1 focus:ring-gray-200 focus:outline-none dark:focus:border-gray-600 dark:focus:ring-gray-600"
-                                min={1}
-                                max={100}
-                                value={data.num_of_courts}
-                                onChange={(e) => {
-                                    setData(
-                                        'num_of_courts',
-                                        Number(e.target.value),
-                                    );
-                                    clearErrors('num_of_courts');
-                                }}
-                            />
-                            <InputError message={errors.num_of_courts} />
-                        </Field>
-                    </FieldGroup>
-                    <FieldGroup>
-                        <Field className="flex items-center gap-x-2">
-                            <Button type="submit">Submit</Button>
-                            <Button
-                                variant="outline"
-                                type="button"
-                                onClick={() => router.get(admin.games.index())}
-                            >
-                                Cancel
-                            </Button>
-                        </Field>
-                    </FieldGroup>
-                </FieldSet>
+                        <InputError message={errors.allocated_slots} />
+                    </Field>
+                </FieldGroup>
+                <FieldGroup>
+                    <Field className="flex flex-col gap-3">
+                        <FieldLabel htmlFor="number-of-courts">
+                            Number of Courts
+                        </FieldLabel>
+                        <Input
+                            type="number"
+                            id="courts"
+                            placeholder="Number courts"
+                            className="w-full rounded-md border border-input bg-background px-2 py-1 shadow-xs hover:bg-accent hover:text-accent-foreground focus:border-gray-300 focus:ring-1 focus:ring-gray-200 focus:outline-none dark:focus:border-gray-600 dark:focus:ring-gray-600"
+                            min={1}
+                            max={100}
+                            value={data.num_of_courts}
+                            onChange={(e) => {
+                                setData(
+                                    'num_of_courts',
+                                    Number(e.target.value),
+                                );
+                                clearErrors('num_of_courts');
+                            }}
+                        />
+                        <InputError message={errors.num_of_courts} />
+                    </Field>
+                </FieldGroup>
+                <FieldGroup>
+                    <Field className="flex items-center gap-x-2">
+                        <Button type="submit">Submit</Button>
+                        <Button
+                            variant="outline"
+                            type="button"
+                            onClick={() => router.get(admin.games.index())}
+                        >
+                            Cancel
+                        </Button>
+                    </Field>
+                </FieldGroup>
             </FieldSet>
         </form>
     );

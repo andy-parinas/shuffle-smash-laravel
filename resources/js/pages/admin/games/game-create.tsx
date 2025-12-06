@@ -26,7 +26,7 @@ export default function GameCreate() {
 
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
-            <Head title="Dashboard" />
+            <Head title="Create Game" />
             <div className="mx-auto flex h-full w-3/4 flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
                 <GameHeader title="Create New Game" />
                 <GameForm form={form} />

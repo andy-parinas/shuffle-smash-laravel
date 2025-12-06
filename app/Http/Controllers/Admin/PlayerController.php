@@ -20,4 +20,10 @@ class PlayerController extends Controller
             'results' => PlayerResource::collection($players)
         ]);
     }
+
+    public function create(Request $request)
+    {
+
+        return Inertia::render('admin/players/player-create');
+    }
 }
