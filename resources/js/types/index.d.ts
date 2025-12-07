@@ -141,3 +141,9 @@ export interface GameFormData {
     num_of_courts: number;
     description: string;
 }
+
+export interface PlayerData {
+    name: string;
+    email: string;
+    phone: string;
+}

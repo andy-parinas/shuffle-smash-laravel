@@ -59,7 +59,7 @@ class GameController extends Controller
 
             $data = $request->validated();
 
-            Game::create([
+            $game = Game::create([
                 'schedule' => Carbon::parse($data['schedule']),
                 'allocated_slots' => $data['allocated_slots'],
                 'available_slots' => $data['allocated_slots'],
@@ -68,7 +68,9 @@ class GameController extends Controller
             ]);
 
 
-            return redirect()->route('admin.games.index');
+            return redirect()->route('admin.games.show', [
+                'uniqueKey' => $game->unique_key
+            ]);
     }
 
     /**

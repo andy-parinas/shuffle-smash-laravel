@@ -8,6 +8,16 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Player extends Model
 {
+
+    protected $fillable = [
+        'name',
+        'email',
+        'phone',
+        'uuid'
+    ];
+
+
+
     /** @use HasFactory<\Database\Factories\PlayerFactory> */
     use HasFactory;
 
