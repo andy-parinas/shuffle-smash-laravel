@@ -64,7 +64,8 @@ class GameController extends Controller
                 'allocated_slots' => $data['allocated_slots'],
                 'available_slots' => $data['allocated_slots'],
                 'num_of_courts' => $data['num_of_courts'],
-                'status' => GameStatus::Scheduled
+                'status' => GameStatus::Scheduled,
+                'details' => $data['details']
             ]);
 
 

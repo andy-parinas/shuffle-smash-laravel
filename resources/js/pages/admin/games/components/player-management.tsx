@@ -8,6 +8,7 @@ import { useState } from 'react';
 interface Props {
     gamePlayers: Player[];
     unAssignedPlayers: Player[];
+    canAdd: boolean;
     onRemovePlayer: (uuid: string, callback: () => void) => void;
     onAddPlayer: (uuid: string, callback: () => void) => void;
 }
@@ -15,6 +16,7 @@ interface Props {
 export default function PlayerManagement({
     unAssignedPlayers,
     gamePlayers,
+    canAdd,
     onRemovePlayer,
     onAddPlayer,
 }: Props) {
@@ -24,11 +26,13 @@ export default function PlayerManagement({
     const [playersInGame, setPlayersInGame] = useState<Player[]>(gamePlayers);
 
     const addPlayerToGame = (player: Player) => {
-        onAddPlayer(player.uuid, () => {
-            if (!playersInGame.find((p) => p.uuid === player.uuid)) {
-                setPlayersInGame([...playersInGame, player]);
-            }
-        });
+        if (canAdd) {
+            onAddPlayer(player.uuid, () => {
+                if (!playersInGame.find((p) => p.uuid === player.uuid)) {
+                    setPlayersInGame([...playersInGame, player]);
+                }
+            });
+        }
     };
 
     const removePlayerFromGame = async (player: Player) => {

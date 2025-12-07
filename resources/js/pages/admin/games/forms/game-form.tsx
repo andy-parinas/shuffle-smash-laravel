@@ -2,6 +2,7 @@ import { FieldGroup, FieldLabel, FieldSet } from '@/components/ui/field';
 
 import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
+import { Textarea } from '@/components/ui/textarea';
 import { DateTimePicker } from '@/pages/admin/games/forms/date-time-picker';
 import admin from '@/routes/admin';
 import { GameFormData } from '@/types';
@@ -31,6 +32,24 @@ export default function GameForm({ form }: Props) {
     return (
         <form onSubmit={handleFormSubmit}>
             <FieldSet>
+                <FieldGroup>
+                    <Field className="flex flex-col gap-3">
+                        <FieldLabel htmlFor="number-of-slots">
+                            Game Details
+                        </FieldLabel>
+                        <Textarea
+                            id="description"
+                            placeholder="Enter game details information here"
+                            className="w-full rounded-md border border-input bg-background px-2 py-1 shadow-xs hover:bg-accent hover:text-accent-foreground focus:border-gray-300 focus:ring-1 focus:ring-gray-200 focus:outline-none dark:focus:border-gray-600 dark:focus:ring-gray-600"
+                            value={data.details}
+                            onChange={(e) => {
+                                setData('details', e.target.value);
+                                clearErrors('details');
+                            }}
+                        />
+                        <InputError message={errors.details} />
+                    </Field>
+                </FieldGroup>
                 <FieldGroup>
                     <DateTimePicker
                         onDateChanged={handleScheduleChange}

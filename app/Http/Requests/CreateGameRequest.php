@@ -24,7 +24,8 @@ class CreateGameRequest extends FormRequest
         return [
             'schedule' => 'required|date|after:now',
             'allocated_slots' => 'required|int|min:4|max:100',
-            'num_of_courts' => 'required|int|min:1|max:20'
+            'num_of_courts' => 'required|int|min:1|max:20',
+            'details' => 'nullable|string'
         ];
     }
 

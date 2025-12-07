@@ -21,7 +21,7 @@ export default function GameCreate() {
         schedule: '',
         allocated_slots: 4,
         num_of_courts: 4,
-        description: '',
+        details: '',
     });
 
     return (

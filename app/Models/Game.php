@@ -22,7 +22,8 @@ class Game extends Model
         'available_slots',
         'status',
         'unique_key',
-        'num_of_courts'
+        'num_of_courts',
+        'details'
     ];
 
     /**

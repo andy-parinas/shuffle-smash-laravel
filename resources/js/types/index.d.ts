@@ -139,7 +139,7 @@ export interface GameFormData {
     schedule: string;
     allocated_slots: number;
     num_of_courts: number;
-    description: string;
+    details: string;
 }
 
 export interface PlayerData {

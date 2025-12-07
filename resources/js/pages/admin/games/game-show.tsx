@@ -90,6 +90,9 @@ export default function GameShow({ game, allPlayers }: Props) {
     };
 
     const handleCourtAdjust = async (amount: number) => {
+        if (numberOfCourts === 0 && amount < 0) {
+            return;
+        }
         try {
             const response = await axios.post<{ game: Game }>(
                 admin.games.courts.url({ uniqueKey: game.unique_key }),
@@ -104,6 +107,9 @@ export default function GameShow({ game, allPlayers }: Props) {
     };
 
     const handleSlotAdjust = async (amount: number) => {
+        if (availableSlots === 0 && amount < 0) {
+            return;
+        }
         try {
             const response = await axios.post<{ game: Game }>(
                 admin.games.slots.url({ uniqueKey: game.unique_key }),
@@ -229,6 +235,7 @@ export default function GameShow({ game, allPlayers }: Props) {
                             unAssignedPlayers={allPlayers}
                             onRemovePlayer={handleRemovePlayer}
                             onAddPlayer={handleAddPlayer}
+                            canAdd={availableSlots > 0}
                         />
                     </div>
                 </div>
