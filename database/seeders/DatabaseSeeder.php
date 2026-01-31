@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\Player;
 use App\Models\Game;
 use App\Models\Club;
+use App\Models\Court;
 use App\Models\Location;
 use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
@@ -49,6 +50,12 @@ class DatabaseSeeder extends Seeder
                 $game->players()->attach(
                     $players->take($numberOfPlayers)->pluck('id')->toArray()
                 );
+
+                Court::factory()->count($game->num_of_courts)
+                            ->for($game)
+                            ->create();
+
+
             });
 
     }

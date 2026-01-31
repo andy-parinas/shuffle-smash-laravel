@@ -36,4 +36,6 @@ class Player extends Model
     {
         return $this->belongsToMany(Game::class);
     }
+
+
 }
