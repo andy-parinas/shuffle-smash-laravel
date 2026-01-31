@@ -24,7 +24,8 @@ class GameResource extends JsonResource
             'num_of_courts' => $this->num_of_courts,
             'unique_key'      => $this->unique_key,
             'details' => $this->details,
-            'players' => PlayerResource::collection($this->whenLoaded('players'))
+            'players' => PlayerResource::collection($this->whenLoaded('players')),
+            'courts' => CourtResource::collection($this->whenLoaded('courts'))
         ];
     }
 }

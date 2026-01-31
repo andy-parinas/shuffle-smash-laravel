@@ -17,83 +17,7 @@ interface Props {
 }
 
 const PlayGame = ({ game }: Props) => {
-    const [courts, setCourts] = useState<Court[]>([
-        {
-            id: 1,
-            name: 'COURT 1',
-            status: 'active',
-            players: [
-                {
-                    uuid: '9f1c2d2e-3b9f-4c87-9f0e-8a3a6f9c1a01',
-                    name: 'Liam Thompson',
-                },
-                {
-                    uuid: 'c8a4b7e1-7e5c-4d4f-9c2f-1c3c8b6e5a12',
-                    name: 'Emma Wilson',
-                },
-                {
-                    uuid: '4b7e6a9f-1d2c-4f8a-8c3b-2f9e1a6d7c34',
-                    name: 'Olivia Martin',
-                },
-                {
-                    uuid: 'e3a1c8f9-2b7d-4c5e-8f1a-9d6b7c2e4a56',
-                    name: 'Noah Lee',
-                },
-            ],
-        },
-        {
-            id: 2,
-            name: 'COURT 2',
-            status: 'open',
-            players: [],
-        },
-        {
-            id: 3,
-            name: 'COURT 3',
-            status: 'active',
-            players: [
-                {
-                    uuid: 'a7b2d9c4-8e5f-4a1c-9f6e-3c2b1a7d8e90',
-                    name: 'David Lee',
-                },
-                {
-                    uuid: 'f1e9c7b3-6a2d-4e5c-8a9f-0b7c6d2e3a41',
-                    name: 'Emma Davis',
-                },
-                {
-                    uuid: '6c8a1b2d-9f4e-4a7c-8e3b-5d1f9c2a6b78',
-                    name: 'James Wilson',
-                },
-                {
-                    uuid: '2e9f4a6c-7b8d-4c1a-9e5f-3a2b1c8d6f54',
-                    name: 'Anna Taylor',
-                },
-            ],
-        },
-        {
-            id: 4,
-            name: 'COURT 4',
-            status: 'active',
-            players: [
-                {
-                    uuid: '5a7c9d2e-4f1b-4a8c-9e3d-6b2c1f7a8d90',
-                    name: 'Alex Chen',
-                },
-                {
-                    uuid: '8c1f4a6d-7e2b-4c9a-9d5f-3a2b6e7c1d45',
-                    name: 'Sarah Kim',
-                },
-                {
-                    uuid: '3d7a6c9e-5b2f-4a1c-8e9d-7f6b2c1a4e83',
-                    name: 'Mike Johnson',
-                },
-                {
-                    uuid: '1f9c6b3a-8d2e-4a7c-9f5e-7b1d2c6a4e90',
-                    name: 'Lisa Wong',
-                },
-            ],
-        },
-    ]);
+    const [courts, setCourts] = useState<Court[]>(() => game.courts ?? []);
 
     const [playerQueue, setPlayerQueue] = useState<Player[]>(
         () => game.players ?? [],
@@ -125,7 +49,7 @@ const PlayGame = ({ game }: Props) => {
         console.log(playerId);
     };
 
-    console.log(playerQueue);
+    console.log(courts);
     return (
         <div className="min-h-screen bg-gray-50 p-8">
             <div className="mx-auto max-w-7xl">

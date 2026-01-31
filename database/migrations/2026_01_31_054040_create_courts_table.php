@@ -15,6 +15,7 @@ return new class extends Migration
         Schema::create('courts', function (Blueprint $table) {
             $table->id();
             $table->string('unique_key')->unique();
+            $table->string('name');
             $table->string('status');
             $table->foreignIdFor(Game::class)->constrained()->cascadeOnDelete();
             $table->timestamps();

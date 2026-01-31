@@ -59,6 +59,7 @@ export interface Game {
     num_of_courts: number;
     details: string;
     players?: Player[];
+    courts?: Court[];
 }
 
 export interface Club {
@@ -151,6 +152,6 @@ export interface PlayerData {
 export interface Court {
     status: 'active' | 'open';
     players: Player[];
-    name: string;
+    unique_key: string;
     id: number;
 }

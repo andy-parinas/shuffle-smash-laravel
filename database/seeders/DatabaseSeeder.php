@@ -8,6 +8,7 @@ use App\Models\Club;
 use App\Models\Court;
 use App\Models\Location;
 use App\Models\User;
+use Illuminate\Database\Eloquent\Factories\Sequence;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -52,6 +53,11 @@ class DatabaseSeeder extends Seeder
                 );
 
                 Court::factory()->count($game->num_of_courts)
+                           ->state(new Sequence(
+                                fn ($sequence) => [
+                                    'name' => 'Court ' . ($sequence->index + 1),
+                                ]
+                            ))
                             ->for($game)
                             ->create();
 

@@ -13,6 +13,7 @@ class PlayGameController extends Controller
     {
         $game = Game::where('unique_key', '=', $uniqueKey)
                     ->with('players')
+                    ->with('courts.players')
                     ->firstOrFail();
 
         return Inertia::render('game/play-game', [
