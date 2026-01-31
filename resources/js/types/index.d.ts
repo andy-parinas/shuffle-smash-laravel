@@ -147,3 +147,10 @@ export interface PlayerData {
     email: string;
     phone: string;
 }
+
+export interface Court {
+    status: 'active' | 'open';
+    players: Player[];
+    name: string;
+    id: number;
+}

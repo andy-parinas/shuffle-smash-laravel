@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\GameController;
 use App\Http\Controllers\Admin\PlayerController;
 use App\Http\Controllers\Api\LocationController;
+use App\Http\Controllers\PlayGameController;
 use App\Http\Controllers\SessionController;
 use App\Http\Middleware\ResolveClubContext;
 use Illuminate\Support\Facades\Route;
@@ -43,6 +44,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/session/club', [SessionController::class, 'clubStore'])
         ->name('session.club.store');
 });
+
+
+Route::get('game/{uniqueKey}', [PlayGameController::class, 'index']);
 
 Route::prefix('api')->middleware(['auth'])->name('api.')->group(function(){
     Route::get('club/{clubUuid}/locations', [LocationController::class, 'index'])->name('club.locations.index');
