@@ -7,12 +7,16 @@ import {
     SheetTitle,
     SheetTrigger,
 } from '@/components/ui/sheet';
-import { Court } from '@/types';
+import { Court, Game, Player } from '@/types';
 import { Users, X } from 'lucide-react';
 import { useState } from 'react';
 import GameCourt from './components/court';
 
-const PlayGame = () => {
+interface Props {
+    game: Game;
+}
+
+const PlayGame = ({ game }: Props) => {
     const [courts, setCourts] = useState<Court[]>([
         {
             id: 1,
@@ -91,14 +95,9 @@ const PlayGame = () => {
         },
     ]);
 
-    const [playerQueue, setPlayerQueue] = useState([
-        { id: 1, name: 'Sophie Martinez', waitTime: '5 min' },
-        { id: 2, name: 'Ryan Brown', waitTime: '8 min' },
-        { id: 3, name: 'Maya Patel', waitTime: '12 min' },
-        { id: 4, name: 'Tom Anderson', waitTime: '15 min' },
-        { id: 5, name: 'Jessica Lee', waitTime: '18 min' },
-        { id: 6, name: 'Kevin Zhang', waitTime: '20 min' },
-    ]);
+    const [playerQueue, setPlayerQueue] = useState<Player[]>(
+        () => game.players ?? [],
+    );
 
     const activeCourts = courts.filter((c) => c.status === 'active').length;
     const openCourts = courts.filter((c) => c.status === 'open').length;
@@ -122,9 +121,11 @@ const PlayGame = () => {
     };
 
     const handleRemoveFromQueue = (playerId: number) => {
-        setPlayerQueue(playerQueue.filter((player) => player.id !== playerId));
+        // setPlayerQueue(playerQueue.filter((player) => player.id !== playerId));
+        console.log(playerId);
     };
 
+    console.log(playerQueue);
     return (
         <div className="min-h-screen bg-gray-50 p-8">
             <div className="mx-auto max-w-7xl">
@@ -139,33 +140,35 @@ const PlayGame = () => {
                 </div>
 
                 {/* Stats Bar */}
-                <div className="mb-8 flex gap-4">
-                    <Badge
-                        variant="secondary"
-                        className="bg-blue-100 px-4 py-2 text-base text-blue-700 hover:bg-blue-100"
-                    >
-                        <span className="mr-2 text-xl font-bold">
-                            {activeCourts}
-                        </span>
-                        Active Courts
-                    </Badge>
-                    <Badge
-                        variant="secondary"
-                        className="bg-red-100 px-4 py-2 text-base text-red-700 hover:bg-red-100"
-                    >
-                        <span className="mr-2 text-xl font-bold">
-                            {openCourts}
-                        </span>
-                        Open Court
-                    </Badge>
+                <div className="mb-8 flex items-center justify-between">
+                    <div className="flex items-center gap-4">
+                        <Badge
+                            variant="secondary"
+                            className="bg-blue-100 px-4 py-2 text-base text-blue-700 hover:bg-blue-100"
+                        >
+                            <span className="mr-2 text-xl font-bold">
+                                {activeCourts}
+                            </span>
+                            Active Courts
+                        </Badge>
+                        <Badge
+                            variant="secondary"
+                            className="bg-red-100 px-4 py-2 text-base text-red-700 hover:bg-red-100"
+                        >
+                            <span className="mr-2 text-xl font-bold">
+                                {openCourts}
+                            </span>
+                            Open Court
+                        </Badge>
+                    </div>
                     <Sheet>
                         <SheetTrigger asChild>
                             <Button
-                                variant="secondary"
-                                className="bg-gray-100 px-4 py-2 text-base text-gray-700 hover:bg-gray-200"
+                                variant="default"
+                                className="bg-gray-700 px-4 py-2 text-base text-gray-100 hover:bg-gray-800"
                             >
                                 <Users className="mr-2 h-5 w-5" />
-                                Players
+                                Players Queue
                             </Button>
                         </SheetTrigger>
                         <SheetContent className="w-[400px] transition-transform duration-300 ease-in-out sm:w-[540px]">

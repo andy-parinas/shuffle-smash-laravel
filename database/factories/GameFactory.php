@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
 use App\Models\Club;
 use App\Models\Location;
+use InvalidArgumentException;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Game>
@@ -30,5 +31,19 @@ class GameFactory extends Factory
             'unique_key' => Str::random(16),
             'details' => $this->faker->paragraph()
         ];
+    }
+
+    public function withFullPlayers(int $slots): Factory
+    {
+        if($slots <= 0) {
+            throw new InvalidArgumentException("slots must be greater than 0");
+        }
+
+        return $this->state(function(array $attributes) use ($slots){
+            return [
+                'allocated_slots' => $slots,
+                'available_slots' => 0
+            ];
+        });
     }
 }
