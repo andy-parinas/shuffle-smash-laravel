@@ -9,10 +9,25 @@ interface Props {
     onStartGame: (id: number) => void;
 }
 
+type StatusStyles = {
+    border: string;
+    bg: string;
+    textColor: string;
+    badgeVariant:
+        | 'default'
+        | 'destructive'
+        | 'secondary'
+        | 'outline'
+        | null
+        | undefined;
+    badgeClass: string;
+    buttonClass: string;
+};
+
 export default function GameCourt({ court, onEndGame, onStartGame }: Props) {
     const isActive = court.status === 'active';
 
-    const statusStyles = {
+    const statusStyles: StatusStyles = {
         border: isActive ? 'border-green-500' : 'border-red-500',
         bg: isActive ? 'bg-green-50' : 'bg-red-50',
         textColor: isActive ? 'text-green-700' : 'text-red-700',
