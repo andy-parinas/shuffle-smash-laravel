@@ -152,6 +152,7 @@ export interface PlayerData {
 
 export interface Court {
     status: 'active' | 'open';
+    name: string;
     players: Player[];
     unique_key: string;
     id: number;

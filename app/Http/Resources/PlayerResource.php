@@ -20,6 +20,9 @@ class PlayerResource extends JsonResource
             'name' => $this->name,
             'email' => $this->email,
             'phone' => $this->phone,
+            'status' => $this->whenPivotLoaded('game_player', function () {
+                return $this->pivot->status;
+            }),
         ];
     }
 }

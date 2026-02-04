@@ -3,11 +3,6 @@ import { Button } from '@/components/ui/button';
 import { Court } from '@/types';
 import CourtPlayer from './court-player';
 
-interface Props {
-    court: Court;
-    onEndGame: (id: number) => void;
-    onStartGame: (id: number) => void;
-}
 
 type StatusStyles = {
     border: string;
@@ -23,6 +18,13 @@ type StatusStyles = {
     badgeClass: string;
     buttonClass: string;
 };
+
+
+interface Props {
+    court: Court;
+    onEndGame: (court: Court) => void;
+    onStartGame: (court: Court) => void;
+}
 
 export default function GameCourt({ court, onEndGame, onStartGame }: Props) {
     const isActive = court.status === 'active';
@@ -42,9 +44,9 @@ export default function GameCourt({ court, onEndGame, onStartGame }: Props) {
 
     const handleButtonClick = () => {
         if (isActive) {
-            onEndGame(court.id);
+            onEndGame(court);
         } else {
-            onStartGame(court.id);
+            onStartGame(court);
         }
     };
 

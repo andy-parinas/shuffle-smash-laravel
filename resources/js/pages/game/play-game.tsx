@@ -5,6 +5,7 @@ import GameCourt from './components/court';
 import QueuePlayers from '@/pages/game/components/queue-players';
 import { Button } from '@/components/ui/button';
 import { Users } from 'lucide-react';
+import axios from 'axios';
 
 interface Props {
     game: Game;
@@ -17,33 +18,51 @@ const PlayGame = ({ game }: Props) => {
         () => game.players ?? [],
     );
 
+    console.log(playerQueue);
+
     const activeCourts = courts.filter((c) => c.status === 'active').length;
     const openCourts = courts.filter((c) => c.status === 'open').length;
 
-    const handleEndGame = (courtId: number) => {
+    const handleEndGame = (court: Court) => {
         setCourts(
-            courts.map((court) =>
-                court.id === courtId
+            courts.map((c) =>
+                c.id === court.id
                     ? { ...court, status: 'open', players: [] }
                     : court,
             ),
         );
     };
 
-    const handleStartGame = (courtId: number) => {
-        setCourts(
-            courts.map((court) =>
-                court.id === courtId ? { ...court, status: 'active' } : court,
-            ),
-        );
+    const handleStartGame = async (court: Court) => {
+       try {
+           // 1. get first 4 players from the queue
+           const pickedPlayersId = playerQueue.slice(0, 4).map(p => p.id)
+
+           // 2. set them to the court
+           const response = await axios.post(`/api/court/${court.unique_key}players`, {
+               players: pickedPlayersId,
+           })
+
+
+           // 3. remove them from the queue
+
+
+           setCourts(
+               courts.map((c) =>
+                   c.id === court.id ? { ...c, status: 'active' } : c,
+               ),
+           );
+
+       }catch (error) {
+              console.error('Error starting game:', error);
+       }
     };
 
-    const handleRemoveFromQueue = (playerId: number) => {
-        // setPlayerQueue(playerQueue.filter((player) => player.id !== playerId));
-        console.log(playerId);
-    };
+    // const handleRemoveFromQueue = (playerId: number) => {
+    //     // setPlayerQueue(playerQueue.filter((player) => player.id !== playerId));
+    //     console.log(playerId);
+    // };
 
-    console.log(courts);
     return (
         <div className="min-h-screen bg-gray-50 p-8">
             <div className="mx-auto max-w-7xl">

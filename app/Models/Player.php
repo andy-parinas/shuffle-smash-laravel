@@ -16,8 +16,6 @@ class Player extends Model
         'uuid'
     ];
 
-
-
     /** @use HasFactory<\Database\Factories\PlayerFactory> */
     use HasFactory;
 
