@@ -56,7 +56,7 @@ Route::prefix('api')->name('api.')->group(function(){
         Route::post('club/{clubUuid}/locations', [LocationController::class, 'store'])->name('club.locations.store');
     });
 
-    Route::post('court/{uniqueKey}/players', [CourtPlayerController::class, 'store'])->name('court.players.store');
+    Route::post('court/{court}/players', [CourtPlayerController::class, 'store'])->name('court.players.store');
 
 });
 

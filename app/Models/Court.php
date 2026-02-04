@@ -21,6 +21,11 @@ class Court extends Model
         'status' => CourtStatus::class,
     ];
 
+    public function getRouteKeyName(): string
+    {
+        return 'unique_key';
+    }
+
 
     /**
      * @return BelongsTo<Game, $this>

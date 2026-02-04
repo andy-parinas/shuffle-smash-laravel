@@ -23,7 +23,7 @@ class CourtPlayerRequest extends FormRequest
     protected function prepareForValidation(): void
     {
         // If your URL param is the court unique key
-        $this->court = Court::where('unique_key', $this->route('uniqueKey'))->first();
+        $this->court = request('court');
     }
 
     /**

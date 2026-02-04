@@ -18,7 +18,9 @@ test('can add players to court', function () {
         'players' => $players->pluck('id')->toArray()
     ];
 
-    $response = $this->post("/api/court/{$court->unique_key}/players", $payload);
+    $response = $this->withHeaders([
+        'Accept' => 'application/json',
+    ])->post("/api/court/{$court->unique_key}/players", $payload);
 
     $response->assertStatus(200);
     expect($court->players)->toHaveCount(4);
