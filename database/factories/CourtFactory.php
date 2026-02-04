@@ -21,6 +21,7 @@ class CourtFactory extends Factory
     {
         return [
             'unique_key' => Str::random(64),
+            'name' => $this->faker->word(),
             'status' => CourtStatus::Open,
             'game_id' => Game::factory()
         ];

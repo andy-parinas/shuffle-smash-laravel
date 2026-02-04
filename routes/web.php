@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\GameController;
 use App\Http\Controllers\Admin\PlayerController;
+use App\Http\Controllers\Api\CourtPlayerController;
 use App\Http\Controllers\Api\LocationController;
 use App\Http\Controllers\PlayGameController;
 use App\Http\Controllers\SessionController;
@@ -48,9 +49,15 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 Route::get('game/{uniqueKey}', [PlayGameController::class, 'index']);
 
-Route::prefix('api')->middleware(['auth'])->name('api.')->group(function(){
-    Route::get('club/{clubUuid}/locations', [LocationController::class, 'index'])->name('club.locations.index');
-    Route::post('club/{clubUuid}/locations', [LocationController::class, 'store'])->name('club.locations.store');
+Route::prefix('api')->name('api.')->group(function(){
+
+    Route::middleware(['auth'])->group(function() {
+        Route::get('club/{clubUuid}/locations', [LocationController::class, 'index'])->name('club.locations.index');
+        Route::post('club/{clubUuid}/locations', [LocationController::class, 'store'])->name('club.locations.store');
+    });
+
+    Route::post('court/{uniqueKey}/players', [CourtPlayerController::class, 'store'])->name('court.players.store');
+
 });
 
 require __DIR__.'/settings.php';
