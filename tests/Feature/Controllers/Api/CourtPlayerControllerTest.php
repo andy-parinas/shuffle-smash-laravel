@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\GamePlayerStatus;
 use App\Models\Court;
 use App\Models\Game;
 use App\Models\Player;
@@ -10,7 +11,13 @@ test('can add players to court', function () {
 
     $players = Player::factory()->count(4)->create();
 
-    $game->players()->attach($players->pluck('id')->toArray());
+    $game->players()->attach($players->pluck('id')->toArray(), ['status' => GamePlayerStatus::UNASSIGNED]);
+
+    // Initially all players should have UNASSIGNED status in the game
+    // Ensure no false positives for the test below
+    $game->players->each(function (Player $player) {
+        expect($player->pivot->status)->toBe(GamePlayerStatus::UNASSIGNED->value);
+    });
 
     $court = Court::factory()->for($game)->create();
 
@@ -21,6 +28,14 @@ test('can add players to court', function () {
     $response = $this->withHeaders([
         'Accept' => 'application/json',
     ])->post("/api/court/{$court->unique_key}/players", $payload);
+
+    // Get the latest state of the game from the database
+    $game->refresh();
+
+    // After adding players to the court, their status in the game should be updated to ASSIGNED
+    $game->players->each(function (Player $player) {
+        expect($player->pivot->status)->toBe(GamePlayerStatus::ASSIGNED->value);
+    });
 
     $response->assertStatus(200);
     expect($court->players)->toHaveCount(4);
