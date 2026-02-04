@@ -43,6 +43,7 @@ export interface User {
 }
 
 export interface Player {
+    id: number;
     uuid: string;
     name: string;
     email?: string;

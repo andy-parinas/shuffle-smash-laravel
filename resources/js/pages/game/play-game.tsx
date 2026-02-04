@@ -1,16 +1,10 @@
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import {
-    Sheet,
-    SheetContent,
-    SheetHeader,
-    SheetTitle,
-    SheetTrigger,
-} from '@/components/ui/sheet';
 import { Court, Game, Player } from '@/types';
-import { Users, X } from 'lucide-react';
-import { useState } from 'react';
+import React, { useState } from 'react';
 import GameCourt from './components/court';
+import QueuePlayers from '@/pages/game/components/queue-players';
+import { Button } from '@/components/ui/button';
+import { Users } from 'lucide-react';
 
 interface Props {
     game: Game;
@@ -85,76 +79,15 @@ const PlayGame = ({ game }: Props) => {
                             Open Court
                         </Badge>
                     </div>
-                    <Sheet>
-                        <SheetTrigger asChild>
-                            <Button
-                                variant="default"
-                                className="bg-gray-700 px-4 py-2 text-base text-gray-100 hover:bg-gray-800"
-                            >
-                                <Users className="mr-2 h-5 w-5" />
-                                Players Queue
-                            </Button>
-                        </SheetTrigger>
-                        <SheetContent className="w-[400px] transition-transform duration-300 ease-in-out sm:w-[540px]">
-                            <SheetHeader>
-                                <SheetTitle className="text-2xl font-bold">
-                                    Player Queue
-                                </SheetTitle>
-                            </SheetHeader>
-                            <div className="mt-6">
-                                <div className="mb-4 rounded-lg bg-blue-50 p-3">
-                                    <p className="text-sm text-blue-800">
-                                        <span className="font-bold">
-                                            {playerQueue.length}
-                                        </span>{' '}
-                                        players waiting
-                                    </p>
-                                </div>
-                                <div className="space-y-3">
-                                    {playerQueue.length === 0 ? (
-                                        <div className="py-12 text-center text-gray-400">
-                                            <Users className="mx-auto mb-4 h-16 w-16 opacity-50" />
-                                            <p>No players in queue</p>
-                                        </div>
-                                    ) : (
-                                        playerQueue.map((player, index) => (
-                                            <div
-                                                key={player.id}
-                                                className="flex items-center justify-between rounded-lg border border-gray-200 bg-white p-4 transition-colors hover:border-gray-300"
-                                            >
-                                                <div className="flex items-center gap-4">
-                                                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-100 text-sm font-bold text-blue-700">
-                                                        {index + 1}
-                                                    </div>
-                                                    <div>
-                                                        <p className="font-semibold text-gray-900">
-                                                            {player.name}
-                                                        </p>
-                                                        <p className="text-sm text-gray-500">
-                                                            Waiting:{' '}
-                                                            {player.waitTime}
-                                                        </p>
-                                                    </div>
-                                                </div>
-                                                <Button
-                                                    variant="ghost"
-                                                    size="icon"
-                                                    className="text-gray-400 hover:bg-red-50 hover:text-red-600"
-                                                    onClick={() =>
-                                                        handleRemoveFromQueue(
-                                                            player.id,
-                                                        )
-                                                    }
-                                                >
-                                                    <X className="h-5 w-5" />
-                                                </Button>
-                                            </div>
-                                        ))
-                                    )}
-                                </div>
-                            </div>
-                        </SheetContent>
-                    </Sheet>
+                    <QueuePlayers playerQueue={playerQueue} >
+                        <Button
+                            variant="default"
+                            className="bg-gray-700 px-4 py-2 text-base text-gray-100 hover:bg-gray-800"
+                        >
+                            <Users className="mr-2 h-5 w-5" />
+                            Players Queue
+                        </Button>
+                    </QueuePlayers>
                 </div>
 
                 {/* Courts Grid */}
