@@ -48,6 +48,7 @@ export interface Player {
     name: string;
     email?: string;
     phone?: string;
+    status?: number;
 }
 
 export interface Game {
@@ -157,3 +158,4 @@ export interface Court {
     unique_key: string;
     id: number;
 }
+

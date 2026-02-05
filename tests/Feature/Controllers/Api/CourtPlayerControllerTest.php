@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\CourtStatus;
 use App\Enums\GamePlayerStatus;
 use App\Models\Court;
 use App\Models\Game;
@@ -19,7 +20,9 @@ test('can add players to court', function () {
         expect($player->pivot->status)->toBe(GamePlayerStatus::UNASSIGNED->value);
     });
 
-    $court = Court::factory()->for($game)->create();
+    $court = Court::factory()->for($game)->create([
+        'status' => CourtStatus::Open
+    ]);
 
     $payload = [
         'players' => $players->pluck('id')->toArray()
@@ -36,6 +39,9 @@ test('can add players to court', function () {
     $game->players->each(function (Player $player) {
         expect($player->pivot->status)->toBe(GamePlayerStatus::ASSIGNED->value);
     });
+
+    $court->refresh();
+    expect($court->status)->toBe(CourtStatus::Active);
 
     $response->assertStatus(200);
     expect($court->players)->toHaveCount(4);

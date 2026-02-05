@@ -16,7 +16,7 @@ class CourtResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'unique' => $this->unique_key,
+            'unique_key' => $this->unique_key,
             'name' => $this->name,
             'status' => $this->status,
             'players' => PlayerResource::collection($this->whenLoaded('players'))

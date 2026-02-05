@@ -6,16 +6,24 @@ import QueuePlayers from '@/pages/game/components/queue-players';
 import { Button } from '@/components/ui/button';
 import { Users } from 'lucide-react';
 import axios from 'axios';
+import api from '@/routes/api';
 
 interface Props {
     game: Game;
 }
 
+export interface CourtResponse {
+    court: Court;
+}
+
+
 const PlayGame = ({ game }: Props) => {
     const [courts, setCourts] = useState<Court[]>(() => game.courts ?? []);
 
+    console.log(courts);
+
     const [playerQueue, setPlayerQueue] = useState<Player[]>(
-        () => game.players ?? [],
+        () =>  game.players?.filter(gp => gp.status === 0) ?? [],
     );
 
     console.log(playerQueue);
@@ -39,17 +47,19 @@ const PlayGame = ({ game }: Props) => {
            const pickedPlayersId = playerQueue.slice(0, 4).map(p => p.id)
 
            // 2. set them to the court
-           const response = await axios.post(`/api/court/${court.unique_key}players`, {
+           const response = await axios.post<CourtResponse>(api.court.players.store(court.unique_key).url, {
                players: pickedPlayersId,
            })
 
-
            // 3. remove them from the queue
+           setPlayerQueue(playerQueue.filter(p => !pickedPlayersId.includes(p.id)));
+
+           const courtPlayers = response.data.court.players
 
 
            setCourts(
                courts.map((c) =>
-                   c.id === court.id ? { ...c, status: 'active' } : c,
+                   c.id === court.id ? { ...c, status: 'active', players: courtPlayers } : c,
                ),
            );
 
@@ -58,10 +68,6 @@ const PlayGame = ({ game }: Props) => {
        }
     };
 
-    // const handleRemoveFromQueue = (playerId: number) => {
-    //     // setPlayerQueue(playerQueue.filter((player) => player.id !== playerId));
-    //     console.log(playerId);
-    // };
 
     return (
         <div className="min-h-screen bg-gray-50 p-8">

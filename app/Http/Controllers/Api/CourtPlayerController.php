@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Enums\CourtStatus;
 use App\Enums\GamePlayerStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\CourtPlayerRequest;
@@ -24,6 +25,9 @@ class CourtPlayerController extends Controller
             $court->players->pluck('id')->toArray(),
             ['status' => GamePlayerStatus::ASSIGNED]
         );
+
+        $court->status =CourtStatus::Active;
+        $court->save();
 
         return response()->json([
             'court' => CourtResource::make($court)
