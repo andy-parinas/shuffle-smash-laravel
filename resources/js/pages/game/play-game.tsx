@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Users } from 'lucide-react';
 import axios from 'axios';
 import api from '@/routes/api';
+import { shuffle } from '@/lib/utils';
 
 interface Props {
     game: Game;
@@ -23,23 +24,13 @@ const PlayGame = ({ game }: Props) => {
     console.log(courts);
 
     const [playerQueue, setPlayerQueue] = useState<Player[]>(
-        () =>  game.players?.filter(gp => gp.status === 0) ?? [],
+        () =>  shuffle<Player>(game.players?.filter(gp => gp.status === 0) ?? [])
     );
 
     console.log(playerQueue);
 
     const activeCourts = courts.filter((c) => c.status === 'active').length;
     const openCourts = courts.filter((c) => c.status === 'open').length;
-
-    const handleEndGame = (court: Court) => {
-        setCourts(
-            courts.map((c) =>
-                c.id === court.id
-                    ? { ...court, status: 'open', players: [] }
-                    : court,
-            ),
-        );
-    };
 
     const handleStartGame = async (court: Court) => {
        try {
@@ -67,6 +58,19 @@ const PlayGame = ({ game }: Props) => {
               console.error('Error starting game:', error);
        }
     };
+
+
+
+    const handleEndGame = (court: Court) => {
+        setCourts(
+            courts.map((c) =>
+                c.id === court.id
+                    ? { ...court, status: 'open', players: [] }
+                    : court,
+            ),
+        );
+    };
+
 
 
     return (
