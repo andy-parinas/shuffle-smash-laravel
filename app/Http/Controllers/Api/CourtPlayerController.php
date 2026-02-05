@@ -35,4 +35,26 @@ class CourtPlayerController extends Controller
 
     }
 
+    public function remove(CourtPlayerRequest $request, Court $court): JsonResponse
+    {
+        $playersToRemove = $request->array('players');
+
+        $court->players()->detach($playersToRemove);
+        $court->load('players', 'game');
+
+        if ($court->players()->count() === 0) {
+            $court->status = CourtStatus::Open;
+            $court->save();
+        }
+
+        $court->game->players()->updateExistingPivot(
+            $playersToRemove,
+            ['status' => GamePlayerStatus::UNASSIGNED]
+        );
+
+        return response()->json([
+            'court' => CourtResource::make($court)
+        ], Response::HTTP_OK);
+    }
+
 }

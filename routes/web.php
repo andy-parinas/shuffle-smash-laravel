@@ -57,6 +57,7 @@ Route::prefix('api')->name('api.')->group(function(){
     });
 
     Route::post('court/{court}/players', [CourtPlayerController::class, 'store'])->name('court.players.store');
+    Route::post('court/{court}/players/remove', [CourtPlayerController::class, 'remove'])->name('court.players.remove');
 
 });
 
